@@ -1,0 +1,2171 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!--
+╔══════════════════════════════════════════════════════════════════════╗
+║                                                                      ║
+║   WEBSITE-INSTELLINGEN  —  DANSE DU SOLEIL                           ║
+║                                                                      ║
+║   Dit is de ENIGE plek die je normaal gesproken hoeft aan te passen. ║
+║   Alle teksten, artiesten, kleuren, links en het programma op de     ║
+║   website worden automatisch uit dit blok opgebouwd.                 ║
+║                                                                      ║
+║   Spelregels voor wijzigen:                                          ║
+║   • Verander alleen de tekst TUSSEN de aanhalingstekens "..."        ║
+║   • Laat de komma aan het einde van iedere regel staan               ║
+║   • Wil je iets verbergen? Maak de waarde leeg: ""                   ║
+║   • Sla het bestand op en ververs je browser om het resultaat        ║
+║     te zien                                                          ║
+║                                                                      ║
+╚══════════════════════════════════════════════════════════════════════╝
+-->
+<script>
+window.CONFIG = {
+
+  /* ────────────────────────────────────────────────────────────
+     1. FESTIVAL — BASISGEGEVENS EN DATUM
+     ──────────────────────────────────────────────────────────── */
+
+  // Naam van het festival. Verschijnt in de hero, menu, footer en zoekmachines.
+  FESTIVAL_NAME: "Danse du Soleil",
+
+  // Korte slogan onder de naam in de hero.
+  FESTIVAL_SLOGAN: "Waar de zon de zee raakt, begint de dans.",
+
+  // ▶ NOG IN TE VULLEN — De festivaldag zoals bezoekers hem lezen (zonder jaartal).
+  //   Voorbeeld:  FESTIVAL_DATE: "Zaterdag 10 juli",
+  //   Zolang dit leeg is ("") toont de website:
+  //   "Festivaldatum wordt binnenkort bekendgemaakt".
+  FESTIVAL_DATE: "Zaterdag 10 juli",
+
+  // Jaartal van de editie.
+  FESTIVAL_YEAR: "2027",
+
+  // ▶ NOG IN TE VULLEN — Begin- en eindtijd van de festivaldag.
+  //   Notatie: JJJJ-MM-DDTUU:MM:SS+02:00   (+02:00 = Nederlandse zomertijd)
+  //   Voorbeeld:  COUNTDOWN_TARGET: "2027-07-10T14:00:00+02:00",
+  //               FESTIVAL_END:     "2027-07-10T23:00:00+02:00",
+  //   De countdown telt af naar COUNTDOWN_TARGET. Leeg = geen countdown.
+  COUNTDOWN_TARGET: "",
+  FESTIVAL_END: "",
+
+  // Locatie en land (worden samen getoond, bijv. "Brouwersdam, Nederland").
+  FESTIVAL_LOCATION: "Brouwersdam",
+  FESTIVAL_COUNTRY: "Nederland",
+
+  // Exacte coördinaten van het festivalterrein (decimale graden, punt als scheidingsteken).
+  // Worden gebruikt voor de kaart, de knop "Plan je route", het live weer en Google.
+  // Tip: in Google Maps rechtsklikken op de plek → de coördinaten verschijnen bovenaan.
+  LOCATION_LATITUDE:  51.7419238,   // Noord
+  LOCATION_LONGITUDE: 3.8224952,    // Oost
+
+  // Hoe ver de kaart is ingezoomd: 13 = hele omgeving, 15 = terrein en directe omgeving, 17 = zeer dichtbij.
+  MAP_ZOOM: 15,
+
+
+  /* ────────────────────────────────────────────────────────────
+     2. LINKS — TICKETS, VIDEO EN SOCIAL MEDIA
+     Laat een social-link leeg ("") om dat icoon te verbergen.
+     ──────────────────────────────────────────────────────────── */
+
+  // Link naar je ticketshop (bijv. Eventbrite, Paylogic, Weeztix).
+  TICKET_URL: "https://www.eventbrite.nl/",
+
+  // Link naar de aftermovie (YouTube of Vimeo). Leeg = knop verborgen.
+  AFTERMOVIE_URL: "https://www.youtube.com/",
+
+  INSTAGRAM_URL: "https://www.instagram.com/",
+  FACEBOOK_URL:  "https://www.facebook.com/",
+  LINKEDIN_URL:  "https://www.linkedin.com/",
+  TIKTOK_URL:    "https://www.tiktok.com/",
+  SPOTIFY_URL:   "https://open.spotify.com/",
+  YOUTUBE_URL:   "https://www.youtube.com/",
+
+  // Het definitieve webadres van de site (voor Google en social media previews).
+  SITE_URL: "https://dansedusoleil.nl/",
+
+  // Contactgegevens in de footer.
+  CONTACT_EMAIL: "info@dansedusoleil.nl",
+  PRESS_EMAIL:   "press@dansedusoleil.nl",
+  CONTACT_ADDRESS: "",
+
+  // Optioneel: adres waar nieuwsbriefaanmeldingen naartoe worden gestuurd
+  // (bijv. een Formspree-, Brevo- of Mailchimp-formulier-URL).
+  // Leeg laten = bezoekers zien wel de succesmelding, maar er wordt niets verstuurd.
+  NEWSLETTER_ENDPOINT: "",
+
+
+  /* ────────────────────────────────────────────────────────────
+     3. WEER — open-meteo.com (gratis, geen API-sleutel nodig)
+     ──────────────────────────────────────────────────────────── */
+
+  // Het weer wordt opgehaald voor LOCATION_LATITUDE / LOCATION_LONGITUDE (zie onderdeel 1).
+  WEATHER_TITLE: "Live Weer op Brouwersdam",
+  // Hoe vaak het weer ververst wordt, in minuten.
+  WEATHER_REFRESH_MINUTES: 10,
+
+
+  /* ────────────────────────────────────────────────────────────
+     4. OVER HET FESTIVAL (ACHTERGRONDINFORMATIE)
+     ──────────────────────────────────────────────────────────── */
+
+  // ▶ NOG IN TE VULLEN — Het achtergrondverhaal. Elke tekst tussen "..." is één alinea.
+  //   Voorbeeld:
+  //   ABOUT_STORY: [
+  //     "Eerste alinea van het verhaal.",
+  //     "Tweede alinea van het verhaal."
+  //   ],
+  //   Zolang de lijst leeg is ([]) toont de website een "binnenkort"-melding.
+  ABOUT_STORY: [],
+
+  // Kerncijfers onder het verhaal. Kopieer of verwijder een regel om ze aan te passen.
+  ABOUT_STATS: [
+    { value: "1", label: "dag tussen zee en meer" },
+    { value: "1", label: "podium op het strand" },
+    { value: "1", label: "zonsondergang om naar toe te leven" }
+  ],
+
+  // De zes pijlers naast het verhaal (titel + korte tekst).
+  ABOUT_PILLARS: [
+    { label: "Filosofie",    title: "Muziek als ritueel",          text: "We programmeren niet op populariteit maar op gevoel. Iedere set heeft een plek in de boog van de dag, van de eerste noot tot de laatste ster." },
+    { label: "Muziek",       title: "Organisch & elektronisch",    text: "Melodic house, organic techno, afro house en live electronica. Gevestigde namen naast artiesten die je over twee jaar overal tegenkomt." },
+    { label: "Gemeenschap",  title: "Samen, niet naast elkaar",    text: "Lange tafels, gedeelde maaltijden en gesprekken bij het vuur. Hier ontmoet je mensen die je vaker wilt zien." },
+    { label: "Creativiteit", title: "Kunst die je kunt aanraken",  text: "Kunstenaars bouwen ter plekke installaties van licht, wind en hout — gemaakt om in te verdwalen." },
+    { label: "Verbinding",   title: "Ruimte voor iedereen",        text: "Danse du Soleil is een thuis voor iedereen die met respect komt. Onze crew en vrijwilligers zorgen dat dat zo blijft." },
+    { label: "Locatie",      title: "Tussen twee horizonnen",      text: "Zee aan de ene kant, meer aan de andere. Je danst met zand onder je voeten en ziet de zon recht achter het podium verdwijnen." }
+  ],
+
+
+  /* ────────────────────────────────────────────────────────────
+     5. LINE-UP
+     ▶ NOG IN TE VULLEN — Zolang alles leeg is, toont de website
+       "Line-up wordt binnenkort bekendgemaakt".
+     ──────────────────────────────────────────────────────────── */
+
+  // De zes grootste namen (grote kaarten). Vul een naam in tussen de aanhalingstekens.
+  // Voorbeeld:  HEADLINER_1: "SOLENNE",
+  HEADLINER_1: "",
+  HEADLINER_2: "",
+  HEADLINER_3: "",
+  HEADLINER_4: "",
+  HEADLINER_5: "",
+  HEADLINER_6: "",
+
+  // Informatie die verschijnt als je op een headliner klikt.
+  // De naam links moet exact overeenkomen met de HEADLINER-naam hierboven.
+  // "image" is optioneel: vul een bestandsnaam of URL in voor een artiestenfoto.
+  // Voorbeeld:
+  // ARTIST_INFO: {
+  //   "SOLENNE": { genre: "Melodic House", origin: "Marseille, FR", image: "", bio: "Korte tekst over de artiest." }
+  // },
+  ARTIST_INFO: {},
+
+  // Featured artists — middelgrote kaarten. Eén regel per artiest.
+  // Voorbeeld:
+  // FEATURED_ARTISTS: [
+  //   { name: "Ilse Verhagen", genre: "Melodic Techno", origin: "Amsterdam, NL" },
+  //   { name: "Maru Delta",    genre: "Downtempo",      origin: "Kopenhagen, DK" }
+  // ],
+  FEATURED_ARTISTS: [],
+
+  // Opkomende namen — kleine namenrij.
+  // Voorbeeld:  RISING_ARTISTS: ["Noor Achterberg", "Sable", "Kasper Hoek"],
+  RISING_ARTISTS: [],
+
+
+  /* ────────────────────────────────────────────────────────────
+     6. PODIUM EN PROGRAMMA (TIMETABLE)
+     ──────────────────────────────────────────────────────────── */
+
+  // Naam en korte omschrijving van het podium. Leeg = er wordt geen podiumnaam getoond.
+  // Voorbeeld:  STAGE_NAME: "Soleil",
+  //             STAGE_DESCRIPTION: "Op het strand, met de zon recht achter de dj.",
+  STAGE_NAME: "",
+  STAGE_DESCRIPTION: "",
+
+  // ▶ NOG IN TE VULLEN — Het programma. Elke regel is één optreden.
+  //   start/end = tijd (UU:MM) · artist = naam · note = optioneel (bijv. "Sunset set")
+  //   De volgorde maakt niet uit: de website sorteert automatisch op tijd.
+  //   Voorbeeld:
+  //   TIMETABLE: [
+  //     { start: "14:00", end: "16:00", artist: "Riva Noor" },
+  //     { start: "20:30", end: "22:30", artist: "SOLENNE", note: "Sunset set" }
+  //   ],
+  //   Zolang de lijst leeg is ([]) toont de website een "binnenkort"-melding.
+  TIMETABLE: [],
+
+
+  /* ────────────────────────────────────────────────────────────
+     7. FESTIVALTERREIN EN BEREIKBAARHEID
+     ──────────────────────────────────────────────────────────── */
+
+  // ▶ NOG IN TE VULLEN — Beschrijving van het festivalterrein. Elke tekst is één alinea.
+  //   Voorbeeld:
+  //   TERRAIN_TEXT: [
+  //     "Het festivalterrein ligt aan de Noordzeekant van de Brouwersdam."
+  //   ],
+  //   Zolang de lijst leeg is ([]) toont de website een "binnenkort"-melding.
+  TERRAIN_TEXT: [],
+
+  // Hoe kom je er? Eén kaart per vervoermiddel.
+  // icon = car (auto) · train (openbaar vervoer) · bike (fiets) · bus · walk (lopen)
+  TRAVEL: [
+    { icon: "car",   title: "Met de auto",                text: "De Brouwersdam is bereikbaar via de N57 tussen Ouddorp en Renesse. Informatie over parkeren volgt binnenkort." },
+    { icon: "train", title: "Met het openbaar vervoer",   text: "Plan je reis met de reisplanner van 9292.nl naar de Brouwersdam. Er rijden geen festivalshuttlebussen, dus check vooraf ook je terugreis na afloop." },
+    { icon: "bike",  title: "Met de fiets",               text: "De mooiste route: over de duinpaden langs de kust. Informatie over de fietsenstalling volgt binnenkort." }
+  ],
+
+
+  /* ────────────────────────────────────────────────────────────
+     8. EXPERIENCE
+     icon = stage · light · art · food · community · leaf · wave · tent
+     wide: true = dubbel brede kaart (op grote schermen)
+     ──────────────────────────────────────────────────────────── */
+
+  EXPERIENCE_INTRO: "Eén dag waarin elk detail klopt — van het licht na zonsondergang tot het eten op je bord.",
+
+  EXPERIENCE: [
+    { icon: "stage",     wide: true, title: "Eén podium",        text: "Geen keuzestress, geen gehaaste wissels tussen podia. Eén podium op het strand, met de zon recht achter de dj — en iedereen samen op hetzelfde moment." },
+    { icon: "light",     title: "Lichtshows",        text: "Overdag doet de zon het werk. Na zonsondergang neemt ons lichtontwerp het over: warm, langzaam en precies op de muziek." },
+    { icon: "art",       title: "Kunstinstallaties", text: "Kunstenaars bouwen ter plekke installaties van licht, wind en hout. Gemaakt om in te verdwalen tussen twee sets door." },
+    { icon: "food",      title: "Food & drinks",     text: "Zeeuwse oesters, houtgestookte pizza en volledig plantaardige gerechten. Natuurwijnen, lokaal bier en goede koffie." },
+    { icon: "community", title: "Community",         text: "Lange tafels, workshops en een plek om nieuwe mensen te ontmoeten zonder dat het moet." },
+    { icon: "leaf",      title: "Duurzaamheid",      text: "Groene stroom, statiegeld op alles, gratis drinkwater en een terrein dat we schoner achterlaten dan we het aantroffen." },
+    { icon: "wave",      title: "Natuurbeleving",    text: "Duik in het Grevelingenmeer, kijk naar kitesurfers boven de Noordzee of wandel tussen de duinen voordat de muziek begint." }
+  ],
+
+
+  /* ────────────────────────────────────────────────────────────
+     9. TICKETS
+     ──────────────────────────────────────────────────────────── */
+
+  TICKETS_INTRO: "Danse du Soleil heeft een beperkte capaciteit. Eén dag, één podium, één zonsondergang.",
+
+  // price leeg ("") = "Prijs volgt binnenkort". perks = lijst met voordelen (mag leeg zijn: []).
+  // Voorbeeld:
+  // { name: "Dagticket", price: "€ 79", note: "Toegang van 14:00 tot 23:00", perks: ["Gratis drinkwater op het terrein"] }
+  TICKETS: [
+    { name: "Dagticket", price: "", note: "", perks: [] }
+  ],
+
+
+  /* ────────────────────────────────────────────────────────────
+     10. GALERIJ
+     Zonder "src" tekent de website zelf een sfeervol beeld.
+     Wil je een echte foto? Zet bij src de bestandsnaam (bijv. "foto1.jpg").
+     type = crowd · stage · dune · sea · art   (alleen voor getekende beelden)
+     ratio = tall · wide · square
+     ──────────────────────────────────────────────────────────── */
+
+  GALLERY: [
+    { caption: "Zonsondergang boven het podium",   type: "stage", ratio: "tall",   src: "" },
+    { caption: "Voeten in het zand",               type: "crowd", ratio: "wide",   src: "" },
+    { caption: "Het gouden uur tussen de duinen",  type: "dune",  ratio: "square", src: "" },
+    { caption: "Lichtinstallatie na zonsondergang",type: "art",   ratio: "square", src: "" },
+    { caption: "Kitesurfers boven de Noordzee",    type: "sea",   ratio: "wide",   src: "" },
+    { caption: "Laatste track, eerste sterren",    type: "crowd", ratio: "tall",   src: "" },
+    { caption: "Het podium in het blauwe uur",     type: "stage", ratio: "square", src: "" },
+    { caption: "Uitzicht over het Grevelingenmeer",type: "sea",   ratio: "square", src: "" },
+    { caption: "Duinpad naar het festival",        type: "dune",  ratio: "wide",   src: "" },
+    { caption: "Spiegelpaviljoen op het strand",   type: "art",   ratio: "tall",   src: "" }
+  ],
+
+
+  /* ────────────────────────────────────────────────────────────
+     11. VEELGESTELDE VRAGEN (FAQ)
+     ▶ NOG IN TE VULLEN — Zolang de lijst leeg is ([]) toont de website een "binnenkort"-melding.
+     Elke groep heeft een titel (topic) en vragen (q) met antwoorden (a).
+     Voorbeeld:
+     FAQ: [
+       { topic: "Tickets", items: [
+         { q: "Waar koop ik tickets?", a: "Via de knop 'Tickets' op deze website." },
+         { q: "Is mijn ticket gepersonaliseerd?", a: "Ja, neem een geldig identiteitsbewijs mee." }
+       ]},
+       { topic: "Leeftijd", items: [
+         { q: "Wat is de minimumleeftijd?", a: "18 jaar." }
+       ]}
+     ],
+     ──────────────────────────────────────────────────────────── */
+
+  FAQ: [],
+
+
+  /* ────────────────────────────────────────────────────────────
+     12. "BINNENKORT"-MELDINGEN
+     Deze teksten verschijnen zolang een onderdeel nog niet is ingevuld.
+     ──────────────────────────────────────────────────────────── */
+
+  COMING_SOON: {
+    date:    "Festivaldatum wordt binnenkort bekendgemaakt",
+    about:   { title: "Ons verhaal volgt binnenkort",            text: "We werken aan het verhaal achter Danse du Soleil. Binnenkort lees je hier alles over onze filosofie en de mensen achter het festival." },
+    lineup:  { title: "Line-up wordt binnenkort bekendgemaakt",  text: "Schrijf je in voor de nieuwsbrief en hoor als eerste wie er op het podium staat." },
+    program: { title: "Het programma volgt binnenkort",          text: "Zodra de line-up bekend is, vind je hier de speeltijden van de dag." },
+    terrain: { title: "Meer over het festivalterrein volgt binnenkort", text: "Binnenkort lees je hier hoe het terrein eruitziet en waar je wat vindt." },
+    faq:     { title: "Veelgestelde vragen volgen binnenkort",   text: "Heb je nu al een vraag? Mail ons gerust." },
+    tickets: { title: "Ticketinformatie volgt binnenkort",       text: "Schrijf je in voor de nieuwsbrief en hoor als eerste wanneer de verkoop start." }
+  },
+
+
+  /* ────────────────────────────────────────────────────────────
+     13. KLEUREN
+     Noteer kleuren als hexcode met een # ervoor, bijv. "#FF7A3D".
+     Een kleurcode opzoeken of kiezen kan via bijv. https://htmlcolorcodes.com
+     Klopt een code niet (typfout), dan gebruikt de website automatisch de
+     oorspronkelijke kleur en staat er een melding in de browserconsole (F12).
+     ──────────────────────────────────────────────────────────── */
+
+  PRIMARY_COLOR:    "#FF7A3D",  // Hoofdkleur: knoppen, accenten, koppen (zonsondergang-oranje)
+  SECONDARY_COLOR:  "#C8326E",  // Tweede kleur: roze-paarse gloed na zonsondergang (magenta)
+  ACCENT_COLOR:     "#FFD27A",  // Accentkleur: kleine labels, iconen, de zon zelf (goud)
+
+  // Achtergrond van de hele website. Kies een HEEL DONKERE kleur: alle tekst is licht.
+  // (Is hij te licht, dan staat er een waarschuwing in de browserconsole, F12.)
+  BACKGROUND_COLOR: "#1A0702",  // Diepe nacht-amber
+
+  // Gloedkleur: de warme 'smeulende' tint die over de hele pagina ligt: in de lucht,
+  // achter kaarten, in pop-ups en in de gloed die meebeweegt als je scrolt.
+  EMBER_COLOR:      "#852B08",  // Gebrand oranjebruin
+
+  // Tekstkleur OP de gekleurde knoppen (de knoppen lopen van ACCENT → PRIMARY → magenta).
+  // Kies een kleur die daar goed op leesbaar is: donker bij lichte knopkleuren, wit ("#FFFFFF") bij donkere.
+  BUTTON_TEXT_COLOR: "#1A0D08",
+
+  // De lucht in de hero (bovenste beeld), van boven naar beneden:
+  // SKY_COLOR_TOP → SKY_COLOR_MIDDLE → SECONDARY_COLOR → SKY_COLOR_LOW → ACCENT_COLOR (horizon).
+  SKY_COLOR_TOP:    "#1A0702",  // Helemaal bovenin (nachtlucht)
+  SKY_COLOR_MIDDLE: "#852B08",  // Midden (gloeiende lucht)
+  SKY_COLOR_LOW:    "#FF7A3D",  // Net boven de gloed van de zon
+
+
+  /* ────────────────────────────────────────────────────────────
+     14. LOGO
+     Zo voeg je je logo toe:
+       1. Zet het logobestand in DEZELFDE map als dit bestand (index.html).
+          Beste formaat: SVG. Anders PNG met transparante achtergrond.
+       2. Vul hieronder de bestandsnaam in, precies zoals hij heet
+          (let op hoofdletters en de extensie), bijv.  LOGO_URL: "logo.svg",
+          Een volledige internetlink (https://...) mag ook.
+       3. Sla op en ververs je browser.
+     Wordt het bestand niet gevonden, dan toont de website het ingebouwde zon-logo
+     en staat er een melding in de browserconsole (F12).
+     Het logo staat op een donkere achtergrond: gebruik een lichte of gekleurde versie.
+     ──────────────────────────────────────────────────────────── */
+
+  // Logobestand. Leeg = het ingebouwde zon-logo (in jouw kleuren).
+  LOGO_URL: "",
+
+  // Festivalnaam als tekst naast het logo tonen in het menu en de footer?
+  // true = ja (handig bij een los beeldmerk). false = nee (als de naam al in je logo staat).
+  LOGO_SHOW_NAME: true,
+
+  // Logo ook groot bovenin de hero tonen, boven de festivalnaam? true = ja, false = nee.
+  LOGO_IN_HERO: true,
+
+  // Hoogte van het logo in pixels. De breedte past zich automatisch aan,
+  // dus een breed logo wordt niet uitgerekt of afgesneden.
+  LOGO_HEIGHT_MENU: 36,   // menubalk en footer
+  LOGO_HEIGHT_HERO: 88,   // hero (op kleine schermen automatisch iets kleiner)
+
+  // Icoontje in het browsertabblad (favicon). Bestandsnaam of link, bijv. "favicon.png"
+  // (vierkant, minimaal 64×64 px). Leeg = het ingebouwde zon-icoon in jouw kleuren.
+  FAVICON_URL: "",
+
+
+  /* ────────────────────────────────────────────────────────────
+     15. BEELD
+     ──────────────────────────────────────────────────────────── */
+
+  // Video achter de hero (MP4-bestand of directe URL). Leeg = geanimeerde zonsondergang.
+  BACKGROUND_VIDEO_URL: "",
+
+  // Foto achter de hero (wordt gebruikt als er geen video is). Leeg = geanimeerde zonsondergang.
+  HERO_IMAGE_URL: "",
+
+  // Afbeelding die verschijnt als de website gedeeld wordt op social media (1200×630 px).
+  SHARE_IMAGE_URL: "",
+
+
+  /* ────────────────────────────────────────────────────────────
+     16. JURIDISCH
+     ──────────────────────────────────────────────────────────── */
+
+  ORGANIZER_NAME: "Danse du Soleil Events B.V.",
+
+  PRIVACY_TEXT: [
+    "Danse du Soleil Events B.V. respecteert je privacy en verwerkt persoonsgegevens in overeenstemming met de Algemene Verordening Gegevensbescherming (AVG).",
+    "Wanneer je je aanmeldt voor de nieuwsbrief, bewaren we je naam en e-mailadres uitsluitend om je te informeren over Danse du Soleil. Je kunt je op ieder moment afmelden via de link onderaan iedere e-mail.",
+    "Deze website plaatst geen trackingcookies. Voor het weerbericht wordt een verzoek gedaan aan Open-Meteo en voor de kaart aan OpenStreetMap; daarbij wordt geen persoonlijke informatie gedeeld.",
+    "Vragen over je gegevens of een verzoek tot inzage of verwijdering? Mail ons via het contactadres onderaan deze pagina."
+  ],
+
+  TERMS_TEXT: [
+    "Toegang tot Danse du Soleil is uitsluitend mogelijk met een geldig, gepersonaliseerd ticket en een geldig identiteitsbewijs. De minimumleeftijd is 18 jaar.",
+    "Tickets zijn niet restitueerbaar, behalve bij annulering van het festival door de organisatie. Doorverkoop is alleen toegestaan via het officiële doorverkoopplatform.",
+    "Bezoekers volgen de aanwijzingen van beveiliging en crew op. De organisatie behoudt zich het recht voor bezoekers de toegang te ontzeggen bij gedrag dat de veiligheid of beleving van anderen in gevaar brengt.",
+    "Het programma kan wijzigen. Wijzigingen worden zo snel mogelijk via deze website en onze kanalen bekendgemaakt."
+  ]
+};</script>
+<!-- ═════════════════  EINDE WEBSITE-INSTELLINGEN  ═════════════════ -->
+
+
+<!-- ============================================================
+     SEO & SOCIAL MEDIA
+     Deze waarden staan hier ook vast voor zoekmachines die geen
+     JavaScript lezen. Pas ze aan als je naam, datum of domein wijzigt.
+     ============================================================ -->
+<title>Danse du Soleil 2027 — Eendaags elektronisch muziekfestival op de Brouwersdam</title>
+<meta name="description" content="Danse du Soleil: één dag elektronische muziek, kunst en zonsondergang op de Brouwersdam, tussen Noordzee en Grevelingen. Editie 2027.">
+<meta name="theme-color" content="#1A0702">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://dansedusoleil.nl/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Danse du Soleil">
+<meta property="og:title" content="Danse du Soleil 2027 — Waar de zon de zee raakt">
+<meta property="og:description" content="Eén dag elektronische muziek, kunst en zonsondergang op de Brouwersdam. Editie 2027.">
+<meta property="og:url" content="https://dansedusoleil.nl/">
+<meta property="og:locale" content="nl_NL">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Danse du Soleil 2027 — Waar de zon de zee raakt">
+<meta name="twitter:description" content="Eén dag elektronische muziek, kunst en zonsondergang op de Brouwersdam. Editie 2027.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23FFD27A'/%3E%3Cstop offset='1' stop-color='%23FF7A3D'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%231A0702'/%3E%3Ccircle cx='32' cy='36' r='16' fill='url(%23g)'/%3E%3Crect x='10' y='40' width='44' height='3' rx='1.5' fill='%231A0702'/%3E%3Crect x='14' y='46' width='36' height='3' rx='1.5' fill='%231A0702'/%3E%3C/svg%3E">
+
+<!-- Lettertypen (Fraunces + Inter). Zonder internet valt de site terug op systeemletters. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@300..700&display=swap">
+
+<!-- Kleuren uit de instellingen controleren en direct toepassen (voorkomt een flits van verkeerde kleuren) -->
+<script>
+(function () {
+  var c = window.CONFIG, s = document.documentElement.style;
+  // Oorspronkelijke kleuren: worden gebruikt als een kleurcode in de instellingen niet klopt.
+  var defaults = {
+    PRIMARY_COLOR: '#FF7A3D', SECONDARY_COLOR: '#C8326E', ACCENT_COLOR: '#FFD27A', BACKGROUND_COLOR: '#1A0702', EMBER_COLOR: '#852B08',
+    BUTTON_TEXT_COLOR: '#1A0D08', SKY_COLOR_TOP: '#1A0702', SKY_COLOR_MIDDLE: '#852B08', SKY_COLOR_LOW: '#FF7A3D'
+  };
+  var isHex = function (v) { return typeof v === 'string' && /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v.trim()); };
+  Object.keys(defaults).forEach(function (k) {
+    if (isHex(c[k])) { c[k] = c[k].trim(); return; }
+    if (c[k] !== undefined) console.warn('[Danse du Soleil] Kleur ' + k + ' = "' + c[k] + '" is geen geldige hexcode (bijv. "#FF7A3D"). De oorspronkelijke kleur ' + defaults[k] + ' wordt gebruikt.');
+    c[k] = defaults[k];
+  });
+  // Waarschuwing als de achtergrond te licht is voor de lichte tekst
+  var lum = function (hex) {
+    var h = hex.replace('#', ''); if (h.length === 3) h = h.replace(/./g, '$&$&');
+    return [0, 2, 4].map(function (i) { var v = parseInt(h.substr(i, 2), 16) / 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); })
+      .reduce(function (a, v, i) { return a + v * [.2126, .7152, .0722][i]; }, 0);
+  };
+  if (lum(c.BACKGROUND_COLOR) > .03) console.warn('[Danse du Soleil] BACKGROUND_COLOR ' + c.BACKGROUND_COLOR + ' is vrij licht: lichte tekst wordt daarop slecht leesbaar. Kies een donkerdere kleur; een warme tint past beter bij EMBER_COLOR.');
+  var vars = { '--primary': 'PRIMARY_COLOR', '--secondary': 'SECONDARY_COLOR', '--accent': 'ACCENT_COLOR', '--bg': 'BACKGROUND_COLOR', '--ember': 'EMBER_COLOR',
+    '--on-primary': 'BUTTON_TEXT_COLOR', '--sky-1': 'SKY_COLOR_TOP', '--sky-2': 'SKY_COLOR_MIDDLE', '--sky-3': 'SKY_COLOR_LOW' };
+  Object.keys(vars).forEach(function (v) { s.setProperty(v, c[vars[v]]); });
+})();
+</script>
+
+<!-- ============================================================
+     STYLES
+     ============================================================ -->
+<style>
+/* ---------- 1. Basis & variabelen ---------- */
+:root {
+  --primary: #FF7A3D;
+  --secondary: #C8326E;
+  --accent: #FFD27A;
+  --bg: #1A0702;
+  --ember: #852B08;        /* warme gloed over de hele pagina */
+  --on-primary: #1A0D08;   /* tekst op gekleurde knoppen */
+  --sky-1: #1A0702; --sky-2: #852B08; --sky-3: #FF7A3D;
+  --logo-h: 36px; --logo-hero-h: 88px;
+  --bg-2: color-mix(in srgb, var(--bg) 78%, var(--ember));
+  --text: #FBF1E6;
+  --text-dim: #E6CFBF;     /* warm zandkleurig */
+  --text-mute: #B8998A;    /* warm gedempt (contrast > 6:1 op de achtergrond) */
+  --line: rgba(255, 214, 180, .11);
+  --glass: rgba(255, 190, 150, .045);
+  --glass-strong: rgba(255, 190, 150, .085);
+  --sp: 0;                 /* scrollvoortgang 0–1, stuurt de zonsondergang over de pagina */
+  --radius: 22px;
+  --radius-sm: 14px;
+  --shadow: 0 30px 80px -30px rgba(0, 0, 0, .7), 0 8px 24px -12px rgba(0, 0, 0, .5);
+  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --container: 1240px;
+  --pad: clamp(20px, 5vw, 48px);
+  --section: clamp(88px, 12vw, 168px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; background: var(--bg); scrollbar-color: color-mix(in srgb, var(--primary) 55%, var(--bg)) var(--bg); }
+body {
+  margin: 0;
+  background: transparent; /* achtergrondkleur staat op <html>, zodat de zonsondergang-gloed (.atmos) zichtbaar blijft */
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: clamp(16px, 1.05vw, 17.5px);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img, svg, video { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 400; line-height: 1.05; margin: 0; letter-spacing: -.01em; }
+p { margin: 0 0 1em; }
+::selection { background: var(--primary); color: var(--on-primary); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+.skip-link {
+  position: fixed; top: 12px; left: 12px; z-index: 1000;
+  padding: 12px 18px; border-radius: 999px;
+  background: var(--accent); color: #111; font-weight: 600; text-decoration: none;
+  transform: translateY(-200%); transition: transform .3s var(--ease);
+}
+.skip-link:focus { transform: none; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Subtiele korrel over de hele pagina voor een filmische afwerking */
+body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 999; opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Zonsondergang over de hele pagina: een vaste gloed achter alle inhoud.
+   Bovenaan staat de zon nog net boven de horizon (oranje/goud); hoe verder je scrolt,
+   hoe lager de zon zakt en hoe meer de gloed overgaat in magenta en daarna nacht. */
+.atmos { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.atmos i { position: absolute; inset: 0; }
+.atmos .a-top {   /* warme nagloed bovenin */
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ember) 38%, transparent) 0%, transparent 42%);
+  opacity: calc(1 - var(--sp) * .55);
+}
+.atmos .a-sun {   /* de zakkende zon onderaan het scherm */
+  background:
+    radial-gradient(55% 38% at 50% calc(100% + var(--sp) * 22%), color-mix(in srgb, var(--accent) 38%, transparent) 0%, transparent 70%),
+    radial-gradient(130% 80% at 50% calc(104% + var(--sp) * 22%), color-mix(in srgb, var(--primary) 50%, transparent) 0%, color-mix(in srgb, var(--ember) 42%, transparent) 40%, transparent 80%);
+  opacity: calc(1 - var(--sp) * .6);
+}
+.atmos .a-dusk {  /* magenta nagloed halverwege de pagina */
+  background: radial-gradient(130% 75% at 50% 110%, color-mix(in srgb, var(--secondary) 45%, transparent) 0%, color-mix(in srgb, var(--ember) 26%, transparent) 45%, transparent 82%);
+  opacity: min(calc(var(--sp) * 2), calc(1.9 - var(--sp) * 1.2));
+}
+.atmos .a-side {  /* zachte gloed aan de zijkanten */
+  background:
+    radial-gradient(45% 55% at 0% 62%, color-mix(in srgb, var(--ember) 32%, transparent), transparent 70%),
+    radial-gradient(45% 55% at 100% 38%, color-mix(in srgb, var(--secondary) 18%, transparent), transparent 70%);
+}
+
+/* ---------- 2. Layout-hulpmiddelen ---------- */
+.container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 var(--pad); }
+.section { position: relative; padding: var(--section) 0; }
+.section-head { max-width: 760px; margin-bottom: clamp(40px, 6vw, 72px); }
+.section-head.center { margin-inline: auto; text-align: center; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: .78rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 18px;
+}
+.eyebrow::before { content: ""; width: 28px; height: 1px; background: linear-gradient(90deg, var(--secondary), var(--primary), var(--accent)); }
+.section-head.center .eyebrow::after { content: ""; width: 28px; height: 1px; background: linear-gradient(90deg, var(--accent), var(--primary), var(--secondary)); }
+.h2 { font-size: clamp(2.4rem, 6.2vw, 4.8rem); }
+.h2 em { font-style: italic; color: var(--primary); padding-right: .08em; }
+/* Schuine woorden in koppen krijgen een zonsondergang-verloop: goud → oranje → roze */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .h2 em {
+    background: linear-gradient(100deg, var(--accent) 0%, var(--primary) 45%, color-mix(in srgb, var(--primary) 35%, var(--secondary)) 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+}
+.lead { font-size: clamp(1.05rem, 1.5vw, 1.25rem); color: var(--text-dim); margin-top: 22px; }
+
+.glass {
+  background: linear-gradient(160deg, var(--glass-strong), var(--glass));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: var(--shadow);
+}
+
+/* Lichtvlek die de cursor volgt (op kaarten met .spot) */
+.spot { position: relative; overflow: hidden; }
+.spot::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--primary) 18%, transparent), transparent 60%);
+}
+.spot:hover::before { opacity: 1; }
+
+/* Knoppen */
+.btn {
+  --b: var(--primary);
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 28px; border-radius: 999px; border: 0; cursor: pointer;
+  font-weight: 600; font-size: .95rem; letter-spacing: .02em; text-decoration: none;
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease), background .35s;
+}
+.btn-primary {
+  color: var(--on-primary);
+  background: linear-gradient(120deg, var(--accent), var(--primary) 55%, color-mix(in srgb, var(--primary) 45%, var(--secondary)));
+  background-size: 180% 100%; background-position: 0% 0;
+  box-shadow: 0 12px 40px -12px color-mix(in srgb, var(--primary) 80%, transparent);
+}
+.btn-primary:hover { background-position: 100% 0; transform: translateY(-2px); box-shadow: 0 18px 50px -12px color-mix(in srgb, var(--primary) 90%, transparent); }
+.btn-ghost {
+  color: var(--text); background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.22);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.btn-ghost:hover { background: rgba(255,255,255,.12); transform: translateY(-2px); }
+.btn svg { width: 18px; height: 18px; transition: transform .35s var(--ease); }
+.btn:hover svg { transform: translateX(3px); }
+
+/* Scroll-reveal */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: var(--d, 0s); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* ---------- 3. Navigatie ---------- */
+.nav {
+  position: fixed; inset: 0 0 auto 0; z-index: 100;
+  padding: 18px 0; transition: padding .4s var(--ease), background .4s, border-color .4s;
+  border-bottom: 1px solid transparent;
+}
+.nav.is-scrolled {
+  padding: 10px 0;
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(150%); backdrop-filter: blur(20px) saturate(150%);
+  border-bottom-color: var(--line);
+}
+.nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand-logo { height: var(--logo-h); flex: none; display: inline-flex; align-items: center; }
+.brand-logo svg { width: var(--logo-h); height: var(--logo-h); }
+.brand-logo img { height: var(--logo-h); width: auto; max-width: 200px; object-fit: contain; }
+.brand.no-name .brand-name { display: none; }
+.brand-name { font-family: var(--font-display); font-size: 1.15rem; letter-spacing: .02em; white-space: nowrap; }
+.nav-links { display: none; list-style: none; margin: 0; padding: 0; gap: 4px; }
+.nav-links a {
+  display: block; padding: 8px 14px; border-radius: 999px; text-decoration: none;
+  font-size: .9rem; color: var(--text-dim); transition: color .3s, background .3s;
+}
+.nav-links a:hover, .nav-links a.is-active { color: var(--text); background: rgba(255,255,255,.07); }
+.nav-cta { display: none; min-height: 42px; padding: 0 20px; font-size: .88rem; }
+.menu-toggle {
+  width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line);
+  background: rgba(255,255,255,.06); cursor: pointer; display: grid; place-items: center;
+}
+.menu-toggle span, .menu-toggle span::before, .menu-toggle span::after {
+  display: block; width: 18px; height: 1.5px; background: var(--text); border-radius: 2px;
+  transition: transform .4s var(--ease), opacity .3s; content: "";
+}
+.menu-toggle span { position: relative; }
+.menu-toggle span::before { position: absolute; top: -6px; }
+.menu-toggle span::after { position: absolute; top: 6px; }
+.menu-toggle[aria-expanded="true"] span { background: transparent; }
+.menu-toggle[aria-expanded="true"] span::before { transform: translateY(6px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span::after { transform: translateY(-6px) rotate(-45deg); }
+
+.mobile-menu {
+  position: fixed; inset: 0; z-index: 99; padding: 110px var(--pad) 40px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
+  display: flex; flex-direction: column; gap: 6px;
+  opacity: 0; visibility: hidden; transition: opacity .4s var(--ease), visibility .4s;
+}
+.mobile-menu.is-open { opacity: 1; visibility: visible; }
+.mobile-menu a:not(.btn) {
+  font-family: var(--font-display); font-size: clamp(2rem, 8vw, 2.8rem); text-decoration: none;
+  padding: 6px 0; border-bottom: 1px solid var(--line);
+  transform: translateY(16px); opacity: 0; transition: transform .6s var(--ease), opacity .6s;
+}
+.mobile-menu.is-open a:not(.btn) { transform: none; opacity: 1; }
+.mobile-menu .btn { margin-top: 28px; }
+
+@media (min-width: 1080px) {
+  .nav-links { display: flex; }
+  .nav-cta { display: inline-flex; }
+  .menu-toggle, .mobile-menu { display: none; }
+}
+
+/* ---------- 4. Hero ---------- */
+.hero {
+  position: relative; min-height: 100vh; min-height: 100svh;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  overflow: hidden; isolation: isolate;
+  padding: 120px var(--pad) clamp(120px, 20vh, 200px);
+}
+.hero-layer { position: absolute; inset: 0; will-change: transform; }
+.hero-sky {
+  z-index: -6;
+  background:
+    radial-gradient(120% 70% at 50% 100%, color-mix(in srgb, var(--primary) 70%, transparent) 0%, transparent 55%),
+    linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 28%, color-mix(in srgb, var(--secondary) 80%, var(--sky-2)) 50%, var(--sky-3) 68%, var(--accent) 86%);
+  background-size: 100% 130%;
+  animation: skyShift 28s ease-in-out infinite alternate;
+}
+@keyframes skyShift { from { background-position: 50% 0%; } to { background-position: 50% 100%; } }
+.hero-image { z-index: -5; background-size: cover; background-position: center; }
+.hero-video { z-index: -5; width: 100%; height: 100%; object-fit: cover; }
+.hero-stars { z-index: -5; opacity: .7; }
+.hero-sun {
+  z-index: -4; inset: auto; left: 50%; bottom: 22%;
+  width: clamp(240px, 40vw, 560px); aspect-ratio: 1; border-radius: 50%;
+  translate: -50% 50%;
+  background: radial-gradient(circle at 50% 45%, #fff6dd 0%, var(--accent) 28%, var(--primary) 62%, color-mix(in srgb, var(--secondary) 80%, transparent) 100%);
+  box-shadow: 0 0 120px 40px color-mix(in srgb, var(--primary) 45%, transparent), 0 0 260px 120px color-mix(in srgb, var(--secondary) 25%, transparent);
+  animation: sunSet 40s ease-in-out infinite alternate;
+}
+@keyframes sunSet { from { transform: translateY(-6%); } to { transform: translateY(8%); } }
+.hero-sea {
+  z-index: -3; inset: auto 0 0 0; height: 22%;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--secondary) 45%, var(--sky-1)) 0%, color-mix(in srgb, var(--bg) 85%, var(--sky-3)) 40%, var(--bg) 100%);
+}
+.hero-sea::before { /* reflectie van de zon */
+  content: ""; position: absolute; left: 50%; top: 0; width: clamp(160px, 26vw, 380px); height: 85%; translate: -50% 0;
+  background: repeating-linear-gradient(180deg, color-mix(in srgb, var(--accent) 55%, transparent) 0 2px, transparent 2px 9px);
+  -webkit-mask: radial-gradient(50% 100% at 50% 0%, #000 0%, transparent 100%); mask: radial-gradient(50% 100% at 50% 0%, #000 0%, transparent 100%);
+  opacity: .55; animation: shimmer 6s ease-in-out infinite alternate;
+}
+@keyframes shimmer { from { opacity: .35; transform: scaleX(.92); } to { opacity: .6; transform: scaleX(1.06); } }
+.hero-waves { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-waves path { fill: none; stroke: rgba(255, 230, 210, .07); stroke-width: 1; }
+.hero-particles { z-index: -2; width: 100%; height: 100%; pointer-events: none; }
+.hero-scrim {
+  z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(60% 46% at 50% 44%, color-mix(in srgb, var(--bg) 58%, transparent) 0%, color-mix(in srgb, var(--bg) 25%, transparent) 60%, transparent 100%),
+    linear-gradient(180deg, color-mix(in srgb, var(--bg) 55%, transparent) 0%, transparent 22%);
+}
+.hero-content { position: relative; max-width: 980px; }
+.hero-logo { display: flex; justify-content: center; margin: 0 auto 26px; filter: drop-shadow(0 8px 30px rgba(0,0,0,.4)); }
+.hero-logo svg { width: clamp(64px, 8vw, var(--logo-hero-h)); height: auto; }
+.hero-logo img { height: clamp(56px, 10vw, var(--logo-hero-h)); width: auto; max-width: min(420px, 80vw); object-fit: contain; }
+.hero-meta {
+  display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 8px 14px; align-items: center;
+  font-size: .8rem; letter-spacing: .24em; text-transform: uppercase; font-weight: 600;
+  padding: 9px 18px; border-radius: 999px; background: color-mix(in srgb, var(--bg) 42%, transparent); border: 1px solid rgba(255,255,255,.14);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+@media (max-width: 520px) { .hero-meta { flex-direction: column; gap: 4px; border-radius: 20px; } .hero-meta .dot { display: none; } }
+.hero-meta .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+.hero-title {
+  font-size: clamp(3.4rem, 13vw, 10rem); line-height: .92; margin: 26px 0 18px; font-weight: 350;
+  text-shadow: 0 4px 40px color-mix(in srgb, var(--bg) 55%, transparent), 0 1px 2px color-mix(in srgb, var(--bg) 40%, transparent);
+}
+.hero-title .word { display: inline-block; }
+.hero-title .word:nth-child(2) { font-style: italic; font-weight: 300; }
+.hero-title .char { display: inline-block; opacity: 0; transform: translateY(40%) rotate(4deg); animation: charIn 1.1s var(--ease) forwards; animation-delay: calc(var(--i) * 45ms + .2s); }
+@keyframes charIn { to { opacity: 1; transform: none; } }
+.hero-slogan { font-size: clamp(1.1rem, 2.2vw, 1.5rem); font-family: var(--font-display); font-style: italic; color: #fff3e6; text-shadow: 0 2px 24px color-mix(in srgb, var(--bg) 70%, transparent); margin: 0 auto 40px; max-width: 640px; }
+
+.countdown { display: flex; justify-content: center; gap: clamp(8px, 1.6vw, 16px); margin: 0 auto 40px; }
+.cd-unit {
+  min-width: clamp(70px, 17vw, 112px); padding: clamp(12px, 2vw, 18px) 8px clamp(10px, 1.6vw, 14px);
+  border-radius: 18px; background: color-mix(in srgb, var(--bg) 50%, transparent); border: 1px solid rgba(255,255,255,.14);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+.cd-num { display: block; font-family: var(--font-display); font-size: clamp(1.9rem, 5.4vw, 3.4rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.cd-label { display: block; margin-top: 8px; font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; color: var(--text-dim); }
+.cd-message { font-family: var(--font-display); font-size: clamp(1.2rem, 2.6vw, 1.7rem); padding: 18px 28px; border-radius: 18px; display: inline-block; margin-bottom: 40px; background: color-mix(in srgb, var(--bg) 50%, transparent); border: 1px solid rgba(255,255,255,.14); }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+.scroll-cue {
+  position: absolute; left: 50%; bottom: 28px; translate: -50% 0;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  font-size: .68rem; letter-spacing: .3em; text-transform: uppercase; color: var(--text-dim); text-decoration: none;
+}
+.scroll-cue i { width: 1px; height: 46px; background: linear-gradient(var(--text), transparent); animation: cue 2.4s var(--ease) infinite; transform-origin: top; }
+@keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* ---------- 5. Marquee (bewegende band) ---------- */
+.marquee { border-block: 1px solid var(--line); overflow: hidden; padding: 22px 0; background: linear-gradient(90deg, color-mix(in srgb, var(--bg) 70%, var(--secondary)), color-mix(in srgb, var(--bg) 72%, var(--ember)) 50%, color-mix(in srgb, var(--bg) 70%, var(--secondary))); }
+.marquee-track { display: flex; width: max-content; animation: marquee 50s linear infinite; }
+.marquee span { font-family: var(--font-display); font-size: clamp(1.4rem, 3vw, 2.2rem); white-space: nowrap; padding-right: 48px; color: var(--text-dim); }
+.marquee span:nth-child(odd) { font-style: italic; color: var(--primary); }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ---------- 6. Over het festival ---------- */
+.about-grid { display: grid; gap: clamp(40px, 6vw, 96px); }
+.about-story p { color: var(--text-dim); font-size: 1.06rem; }
+.about-story #about-story-text > p:first-of-type::first-letter { font-family: var(--font-display); float: left; font-size: 4.2em; line-height: .8; padding: 8px 12px 0 0; color: var(--primary); }
+.values { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+.values li { list-style: none; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); font-size: .88rem; color: var(--text-dim); background: var(--glass); transition: border-color .3s, color .3s; }
+.values li:hover { border-color: var(--primary); color: var(--text); }
+.values { padding: 0; }
+.stats { display: grid; grid-template-columns: repeat(var(--n, 2), 1fr); gap: 1px; margin-top: 44px; border-radius: var(--radius); overflow: hidden; background: var(--line); border: 1px solid var(--line); }
+.stat { background: color-mix(in srgb, var(--bg) 88%, var(--ember)); padding: 22px 20px; }
+.stat b { display: block; font-family: var(--font-display); font-weight: 400; font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1; color: var(--accent); }
+.stat span { font-size: .85rem; color: var(--text-mute); }
+.pillars { display: grid; gap: 16px; }
+.pillar { padding: 28px; }
+.pillar-num { font-family: var(--font-display); font-style: italic; color: var(--primary); font-size: 1rem; }
+.pillar h3 { font-size: 1.6rem; margin: 8px 0 10px; }
+.pillar p { color: var(--text-dim); margin: 0; font-size: .98rem; }
+.about-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+@media (max-width: 719px) { .stats { --n: 1 !important; } }
+@media (min-width: 720px) { .pillars { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .about-grid { grid-template-columns: 1.05fr 1fr; align-items: start; } .pillars { position: sticky; top: 110px; } }
+
+/* ---------- 7. Line-up ---------- */
+.lineup-bg { position: absolute; inset: 0; pointer-events: none; -webkit-mask: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask: linear-gradient(transparent, #000 18%, #000 82%, transparent); background: radial-gradient(50% 40% at 80% 10%, color-mix(in srgb, var(--secondary) 18%, transparent), transparent 70%), radial-gradient(40% 40% at 10% 90%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 70%); }
+.tier-title { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 0 22px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.tier-title h3 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
+.tier-title span { font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; color: var(--text-mute); }
+.tier:not([hidden]) ~ .tier { margin-top: clamp(56px, 7vw, 88px); }
+.grid-head { display: grid; gap: 18px; grid-template-columns: 1fr; }
+.grid-feat { display: grid; gap: 14px; grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 640px) { .grid-head { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .grid-head { grid-template-columns: repeat(3, 1fr); } .grid-feat { grid-template-columns: repeat(4, 1fr); } }
+
+.artist {
+  position: relative; display: block; width: 100%; text-align: left; cursor: pointer;
+  border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; padding: 0;
+  background: var(--bg-2); aspect-ratio: 4 / 5; isolation: isolate;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .5s var(--ease), border-color .4s, box-shadow .5s var(--ease);
+}
+.artist:hover { border-color: color-mix(in srgb, var(--primary) 55%, transparent); box-shadow: 0 30px 70px -30px color-mix(in srgb, var(--primary) 55%, transparent); }
+.artist-art { position: absolute; inset: 0; z-index: -2; transition: transform 1.2s var(--ease), filter .6s; }
+.artist-art img { width: 100%; height: 100%; object-fit: cover; }
+.artist:hover .artist-art { transform: scale(1.06); filter: saturate(1.2); }
+.artist-mono { position: absolute; right: -4%; top: 2%; z-index: -1; font-family: var(--font-display); font-style: italic; font-size: clamp(7rem, 16vw, 12rem); line-height: 1; color: rgba(255,255,255,.08); pointer-events: none; }
+.artist::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 35%, color-mix(in srgb, var(--bg) 92%, transparent)); }
+.artist-body { position: absolute; inset: auto 0 0 0; padding: 22px; }
+.artist-genre { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+.artist-name { font-family: var(--font-display); font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1; margin: 8px 0 6px; }
+.artist-origin { font-size: .85rem; color: var(--text-dim); }
+.artist-open { position: absolute; top: 18px; right: 18px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: transform .4s var(--ease), background .3s; }
+.artist:hover .artist-open { transform: rotate(90deg); background: var(--primary); color: var(--on-primary); }
+.artist-open svg { width: 16px; height: 16px; }
+.artist.is-feat { aspect-ratio: 1; }
+.artist.is-feat .artist-name { font-size: clamp(1.15rem, 2vw, 1.5rem); }
+.artist.is-feat .artist-body { padding: 16px; }
+.artist.is-feat .artist-mono { font-size: clamp(5rem, 10vw, 7rem); }
+.rising { display: flex; flex-wrap: wrap; gap: 6px 4px; font-family: var(--font-display); font-size: clamp(1.35rem, 3vw, 2.1rem); line-height: 1.3; list-style: none; padding: 0; margin: 0; }
+.rising li { color: var(--text-dim); transition: color .3s; }
+.rising li:hover { color: var(--text); }
+.rising li:not(:last-child)::after { content: "✦"; font-size: .45em; vertical-align: middle; margin: 0 12px; color: var(--primary); }
+
+/* ---------- 8. Experience ---------- */
+.exp-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .exp-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1080px) { .exp-grid { grid-template-columns: repeat(4, 1fr); } .exp-card.wide { grid-column: span 2; } }
+.exp-card { padding: 30px 26px; display: flex; flex-direction: column; min-height: 280px; transition: transform .5s var(--ease), border-color .4s; }
+.exp-card:hover { transform: translateY(-6px); border-color: rgba(255,255,255,.18); }
+.exp-icon { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; margin-bottom: auto; background: linear-gradient(140deg, color-mix(in srgb, var(--primary) 30%, transparent), color-mix(in srgb, var(--secondary) 20%, transparent)); border: 1px solid rgba(255,255,255,.12); }
+.exp-icon svg { width: 26px; height: 26px; stroke: var(--accent); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.exp-card h3 { font-size: 1.55rem; margin: 32px 0 10px; }
+.exp-card p { color: var(--text-dim); font-size: .96rem; margin: 0; }
+.stage-list { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; }
+.stage-list li { display: grid; grid-template-columns: 12px auto 1fr; gap: 12px; align-items: baseline; font-size: .92rem; color: var(--text-dim); }
+.stage-list i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 12px var(--c); align-self: center; }
+.stage-list b { color: var(--text); font-weight: 600; }
+
+/* ---------- 9. Programma / timetable ---------- */
+.tt-controls { display: flex; flex-direction: column; gap: 18px; margin-bottom: 28px; }
+.tabs { display: inline-flex; padding: 5px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line); overflow-x: auto; max-width: 100%; }
+.tab { border: 0; background: transparent; cursor: pointer; padding: 10px 20px; border-radius: 999px; white-space: nowrap; font-size: .92rem; color: var(--text-dim); transition: background .35s var(--ease), color .3s; }
+.tab small { display: block; font-size: .72rem; opacity: .75; }
+.tab[aria-selected="true"] { background: var(--text); color: var(--bg); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { cursor: pointer; border: 1px solid var(--line); background: transparent; padding: 8px 16px; border-radius: 999px; font-size: .86rem; color: var(--text-dim); display: inline-flex; align-items: center; gap: 8px; transition: all .3s; }
+.chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--text)); }
+.chip[aria-pressed="true"] { color: var(--text); border-color: var(--c, var(--text)); background: color-mix(in srgb, var(--c, #fff) 14%, transparent); }
+.tt-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.tt-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 18px 4px; border-bottom: 1px solid var(--line); align-items: center; transition: background .3s, padding .4s var(--ease); animation: rowIn .6s var(--ease) both; animation-delay: calc(var(--i) * 30ms); }
+@keyframes rowIn { from { opacity: 0; transform: translateY(10px); } }
+.tt-row:hover { background: rgba(255,255,255,.03); padding-left: 14px; }
+.tt-time { font-variant-numeric: tabular-nums; color: var(--text-mute); font-size: .9rem; grid-column: 1 / -1; }
+.tt-artist { font-family: var(--font-display); font-size: clamp(1.3rem, 2.4vw, 1.8rem); line-height: 1.15; }
+.tt-note { display: inline-block; margin-left: 10px; font-family: var(--font-body); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); vertical-align: middle; }
+.tt-stage { justify-self: end; font-size: .8rem; padding: 6px 12px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--c) 50%, transparent); color: var(--c); white-space: nowrap; }
+.tt-empty { padding: 40px 0; color: var(--text-mute); text-align: center; }
+@media (min-width: 760px) {
+  .tt-controls { flex-direction: row; justify-content: space-between; align-items: center; }
+  .tt-row { grid-template-columns: 160px 1fr auto; }
+  .tt-time { grid-column: auto; font-size: 1rem; }
+}
+
+/* ---------- 10. Locatie ---------- */
+.loc-grid { display: grid; gap: clamp(32px, 5vw, 64px); }
+.transport { display: grid; gap: 14px; margin-top: 32px; }
+.transport-card { padding: 22px 24px; display: grid; grid-template-columns: 44px 1fr; gap: 16px; }
+.transport-card svg { width: 26px; height: 26px; stroke: var(--accent); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; margin-top: 4px; }
+.transport-card h3 { font-family: var(--font-body); font-size: 1rem; font-weight: 600; margin: 0 0 4px; letter-spacing: .01em; }
+.transport-card p { margin: 0; color: var(--text-dim); font-size: .94rem; }
+.map-wrap { position: relative; min-height: 420px; overflow: hidden; padding: 0; }
+/* Donkere kaart met een warme, avondlijke tint */
+.map-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: invert(.9) hue-rotate(180deg) sepia(.5) saturate(1.5) hue-rotate(-14deg) brightness(.82) contrast(1.02); }
+.map-wrap::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, color-mix(in srgb, var(--secondary) 10%, transparent), color-mix(in srgb, var(--primary) 14%, transparent)); mix-blend-mode: soft-light; }
+.map-overlay { z-index: 1; }
+.map-overlay { position: absolute; left: 16px; right: 16px; bottom: 16px; padding: 16px 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; background: color-mix(in srgb, var(--bg) 72%, transparent); border-radius: var(--radius-sm); border: 1px solid var(--line); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.map-overlay strong { font-family: var(--font-display); font-weight: 400; font-size: 1.2rem; display: block; }
+.map-overlay span { font-size: .85rem; color: var(--text-dim); }
+.map-overlay .btn { min-height: 42px; padding: 0 18px; font-size: .85rem; }
+@media (min-width: 720px) and (max-width: 1023px) { .transport { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .loc-grid { grid-template-columns: 1fr 1fr; align-items: stretch; } .map-wrap { min-height: 100%; } }
+
+/* ---------- 11. Weer ---------- */
+.weather { position: relative; padding: clamp(28px, 4vw, 48px); overflow: hidden; }
+.weather::before { content: ""; position: absolute; width: 520px; height: 520px; right: -160px; top: -200px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--primary) 35%, transparent), transparent 65%); pointer-events: none; }
+.w-top { position: relative; display: grid; gap: 28px; align-items: center; }
+.w-now { display: flex; align-items: center; gap: clamp(16px, 3vw, 32px); }
+.w-icon { width: clamp(84px, 12vw, 128px); height: auto; flex: none; }
+.w-temp { font-family: var(--font-display); font-size: clamp(4rem, 10vw, 7rem); line-height: .9; }
+.w-temp sup { font-size: .4em; vertical-align: top; margin-left: 4px; color: var(--accent); }
+.w-summary { font-size: 1.15rem; margin-top: 8px; }
+.w-feels { color: var(--text-mute); font-size: .92rem; }
+.w-sun { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.w-sun div { padding: 16px 18px; border-radius: var(--radius-sm); background: rgba(255,255,255,.04); border: 1px solid var(--line); }
+.w-sun small, .w-metric small { display: block; font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--text-mute); }
+.w-sun b { font-family: var(--font-display); font-weight: 400; font-size: 1.7rem; }
+.w-metrics { position: relative; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 28px; }
+.w-metric { padding: 16px 18px; border-radius: var(--radius-sm); background: rgba(255,255,255,.04); border: 1px solid var(--line); }
+.w-metric b { display: block; font-size: 1.25rem; font-weight: 600; margin-top: 4px; }
+.w-metric b em { font-style: normal; font-weight: 400; font-size: .85rem; color: var(--text-mute); margin-left: 6px; }
+.w-arrow { display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -1px; transition: transform .8s var(--ease); }
+.w-foot { position: relative; display: flex; flex-wrap: wrap; gap: 10px 20px; justify-content: space-between; align-items: center; margin-top: 24px; font-size: .82rem; color: var(--text-mute); }
+.w-foot a { color: var(--text-dim); }
+.w-refresh { background: none; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer; font-size: .82rem; color: var(--text-dim); }
+.w-refresh:hover { border-color: var(--text-dim); color: var(--text); }
+.w-fallback { position: relative; text-align: center; padding: 40px 10px; }
+.w-fallback h3 { font-size: 1.8rem; margin-bottom: 10px; }
+.w-fallback p { color: var(--text-dim); max-width: 520px; margin: 0 auto 20px; }
+.skeleton { background: linear-gradient(90deg, rgba(255,255,255,.04), rgba(255,255,255,.1), rgba(255,255,255,.04)); background-size: 200% 100%; animation: sk 1.4s linear infinite; border-radius: 12px; }
+@keyframes sk { to { background-position: -200% 0; } }
+@media (min-width: 720px) { .w-metrics { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 960px) { .w-top { grid-template-columns: 1.3fr 1fr; } }
+
+/* ---------- 12. Galerij ---------- */
+.masonry { columns: 1; column-gap: 16px; }
+@media (min-width: 560px) { .masonry { columns: 2; } }
+@media (min-width: 1024px) { .masonry { columns: 3; } }
+.g-item { break-inside: avoid; margin-bottom: 16px; display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; cursor: zoom-in; position: relative; background: var(--bg-2); }
+.g-item svg, .g-item img { width: 100%; height: auto; transition: transform 1.2s var(--ease), filter .6s; }
+.g-item img { aspect-ratio: var(--ar); object-fit: cover; }
+.g-item:hover svg, .g-item:hover img { transform: scale(1.05); filter: saturate(1.15) brightness(1.05); }
+.g-cap { position: absolute; inset: auto 0 0 0; padding: 40px 18px 16px; text-align: left; font-size: .92rem; background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 85%, transparent)); transform: translateY(12px); opacity: 0; transition: all .5s var(--ease); }
+.g-item:hover .g-cap, .g-item:focus-visible .g-cap { transform: none; opacity: 1; }
+@media (hover: none) { .g-cap { opacity: 1; transform: none; } }
+
+/* ---------- 13. Tickets ---------- */
+.tickets-grid { display: grid; gap: 16px; }
+@media (min-width: 900px) { .tickets-grid { grid-template-columns: repeat(3, 1fr); align-items: stretch; } }
+.ticket { padding: 32px 28px; display: flex; flex-direction: column; }
+.ticket.is-featured { border-color: color-mix(in srgb, var(--primary) 55%, transparent); background: linear-gradient(160deg, color-mix(in srgb, var(--primary) 16%, transparent), var(--glass)); }
+.ticket-badge { align-self: flex-start; font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; background: var(--primary); color: var(--on-primary); font-weight: 700; margin-bottom: 18px; }
+.ticket h3 { font-size: 1.7rem; }
+.ticket-note { color: var(--text-mute); font-size: .9rem; margin-top: 6px; }
+.ticket-price { font-family: var(--font-display); font-size: 3rem; line-height: 1; margin: 22px 0; }
+.ticket ul { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 10px; }
+.ticket li { display: flex; gap: 10px; color: var(--text-dim); font-size: .95rem; }
+.ticket li::before { content: "✦"; color: var(--accent); font-size: .8em; margin-top: 3px; }
+.ticket .btn { margin-top: auto; }
+
+/* ---------- 14. FAQ ---------- */
+.faq-grid { display: grid; gap: clamp(32px, 5vw, 72px); }
+@media (min-width: 1024px) { .faq-grid { grid-template-columns: .8fr 1.2fr; } .faq-grid .section-head { position: sticky; top: 120px; align-self: start; } }
+.faq-group + .faq-group { margin-top: 36px; }
+.faq-group h3 { font-family: var(--font-body); font-size: .78rem; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 8px; }
+.acc { border-bottom: 1px solid var(--line); }
+.acc-btn { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 20px; text-align: left; background: none; border: 0; cursor: pointer; padding: 22px 0; font-family: var(--font-display); font-size: clamp(1.15rem, 2vw, 1.4rem); line-height: 1.3; }
+.acc-btn:hover { color: var(--accent); }
+.acc-icon { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); position: relative; transition: transform .5s var(--ease), background .3s; }
+.acc-icon::before, .acc-icon::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.5px; background: currentColor; translate: -50% -50%; transition: transform .5s var(--ease); }
+.acc-icon::after { transform: rotate(90deg); }
+.acc-btn[aria-expanded="true"] .acc-icon { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.acc-btn[aria-expanded="true"] .acc-icon::after { transform: rotate(0deg); }
+.acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .55s var(--ease); }
+.acc-panel > div { overflow: hidden; }
+.acc-panel p { color: var(--text-dim); padding: 0 50px 24px 0; margin: 0; }
+.acc-btn[aria-expanded="true"] + .acc-panel { grid-template-rows: 1fr; }
+
+/* ---------- 15. Nieuwsbrief ---------- */
+.newsletter { position: relative; overflow: hidden; padding: clamp(36px, 6vw, 80px); text-align: center; }
+.newsletter::before { content: ""; position: absolute; inset: -40%; background: conic-gradient(from 0deg, transparent, color-mix(in srgb, var(--primary) 30%, transparent), transparent 30%, color-mix(in srgb, var(--secondary) 25%, transparent), transparent 60%); animation: spin 26s linear infinite; z-index: -1; filter: blur(40px); }
+@keyframes spin { to { transform: rotate(1turn); } }
+.newsletter { isolation: isolate; }
+.nl-form { display: grid; gap: 12px; max-width: 720px; margin: 36px auto 0; text-align: left; }
+.field { position: relative; }
+.field input { width: 100%; height: 58px; padding: 22px 20px 6px; border-radius: 16px; border: 1px solid rgba(255,255,255,.16); background: color-mix(in srgb, var(--bg) 55%, transparent); color: var(--text); font: inherit; transition: border-color .3s, background .3s; }
+.field input:focus { outline: none; border-color: var(--accent); background: color-mix(in srgb, var(--bg) 75%, transparent); }
+.field label { position: absolute; left: 20px; top: 18px; font-size: .95rem; color: var(--text-mute); pointer-events: none; transition: all .25s var(--ease); }
+.field input:focus + label, .field input:not(:placeholder-shown) + label { top: 8px; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.field input[aria-invalid="true"] { border-color: #ff6b6b; }
+.nl-form .btn { height: 58px; }
+.nl-consent { font-size: .8rem; color: var(--text-mute); grid-column: 1 / -1; margin: 4px 0 0; text-align: center; }
+.nl-error { grid-column: 1 / -1; color: #ff9b9b; font-size: .88rem; min-height: 1.2em; margin: 0; text-align: center; }
+.nl-success { display: none; max-width: 560px; margin: 32px auto 0; }
+.nl-success.is-shown { display: block; animation: rowIn .8s var(--ease); }
+.nl-success svg { width: 64px; height: 64px; margin: 0 auto 16px; stroke: var(--accent); fill: none; stroke-width: 1.5; }
+.nl-success h3 { font-size: 2rem; margin-bottom: 8px; }
+.nl-success p { color: var(--text-dim); }
+@media (min-width: 760px) { .nl-form { grid-template-columns: 1fr 1.2fr auto; } }
+
+/* ---------- 16. Footer ---------- */
+.footer { border-top: 1px solid var(--line); padding: clamp(60px, 8vw, 100px) 0 36px; position: relative; overflow: hidden; isolation: isolate; }
+/* De laatste gloed van de dag: de zon is net onder de horizon */
+.footer::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(90% 70% at 50% 120%, color-mix(in srgb, var(--primary) 40%, transparent) 0%, color-mix(in srgb, var(--secondary) 18%, transparent) 40%, transparent 75%); }
+.footer-big { font-family: var(--font-display); font-style: italic; font-size: clamp(3.4rem, 15vw, 13rem); line-height: .9; text-align: center; color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--accent) 28%, transparent); margin-bottom: clamp(48px, 6vw, 80px); white-space: nowrap; }
+.footer-grid { display: grid; gap: 36px; grid-template-columns: 1fr 1fr; }
+.footer-grid h4 { font-family: var(--font-body); font-size: .76rem; letter-spacing: .2em; text-transform: uppercase; color: var(--text-mute); font-weight: 600; margin-bottom: 16px; }
+.footer-grid ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.footer-grid a, .linklike { color: var(--text-dim); text-decoration: none; font-size: .95rem; transition: color .3s; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+.footer-grid a:hover, .linklike:hover { color: var(--text); }
+.footer-about { grid-column: 1 / -1; }
+.footer-about p { color: var(--text-dim); max-width: 380px; font-size: .95rem; margin-top: 16px; }
+.socials { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.socials a { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); transition: all .35s var(--ease); }
+.socials a:hover { border-color: var(--primary); background: var(--primary); color: var(--on-primary); transform: translateY(-3px); }
+.socials svg { width: 18px; height: 18px; fill: currentColor; }
+.footer-bottom { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); font-size: .85rem; color: var(--text-mute); }
+@media (min-width: 900px) { .footer-grid { grid-template-columns: 1.6fr 1fr 1fr 1.2fr; } .footer-about { grid-column: auto; } }
+
+/* ---------- 17. Dialogen (artiest, lightbox, juridisch) ---------- */
+dialog { border: 0; padding: 0; background: transparent; color: var(--text); max-width: min(920px, calc(100vw - 32px)); width: 100%; max-height: calc(100dvh - 32px); }
+dialog::backdrop { background: rgba(18, 5, 2, .8); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+dialog[open] { animation: dlgIn .5s var(--ease); }
+@keyframes dlgIn { from { opacity: 0; transform: translateY(20px) scale(.98); } }
+.dlg-inner { position: relative; background: color-mix(in srgb, var(--bg) 84%, var(--ember)); border: 1px solid var(--line); border-radius: var(--radius); overflow: auto; max-height: calc(100dvh - 32px); box-shadow: var(--shadow); }
+.dlg-close { position: absolute; top: 14px; right: 14px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); background: color-mix(in srgb, var(--bg) 60%, transparent); cursor: pointer; display: grid; place-items: center; }
+.dlg-close svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2; }
+.artist-dlg .dlg-inner { display: grid; }
+.ad-art { position: relative; min-height: 240px; }
+.ad-art .artist-art { position: absolute; inset: 0; z-index: 0; }
+.ad-art .artist-mono { z-index: 1; }
+.ad-body { padding: clamp(24px, 4vw, 44px); }
+.ad-body h3 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: 10px 0 6px; }
+.ad-body .artist-origin { display: block; margin-bottom: 20px; }
+.ad-body p { color: var(--text-dim); }
+.ad-slots { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 8px; }
+.ad-slots li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid var(--line); font-size: .92rem; }
+@media (min-width: 760px) { .artist-dlg .dlg-inner { grid-template-columns: 1fr 1.1fr; } .ad-art { min-height: 460px; } }
+.legal-dlg { max-width: 680px; }
+.legal-dlg .dlg-inner { padding: clamp(28px, 5vw, 48px); }
+.legal-dlg h3 { font-size: 2rem; margin-bottom: 18px; padding-right: 50px; }
+.legal-dlg p { color: var(--text-dim); }
+.lightbox { max-width: min(1200px, calc(100vw - 24px)); }
+.lightbox .dlg-inner { background: var(--bg); }
+.lb-figure { margin: 0; }
+.lb-media svg, .lb-media img { width: 100%; height: auto; max-height: calc(100dvh - 120px); object-fit: contain; margin: 0 auto; }
+.lb-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; }
+.lb-bar figcaption { font-family: var(--font-display); font-size: 1.15rem; }
+.lb-count { font-size: .82rem; color: var(--text-mute); margin-left: 10px; font-family: var(--font-body); }
+.lb-nav { display: flex; gap: 8px; }
+.lb-nav button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: transparent; cursor: pointer; display: grid; place-items: center; }
+.lb-nav button:hover { background: rgba(255,255,255,.08); }
+.lb-nav svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+/* ---------- 18. "Binnenkort"-meldingen ---------- */
+.empty { text-align: center; padding: clamp(36px, 6vw, 64px) clamp(24px, 4vw, 48px); }
+.empty svg { width: 56px; height: 56px; margin: 0 auto 18px; }
+.empty h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 10px; }
+.empty p { color: var(--text-dim); max-width: 520px; margin: 0 auto; }
+.empty .btn { margin-top: 24px; }
+.empty-inline { display: flex; gap: 16px; align-items: flex-start; padding: 22px 24px; margin-top: 28px; }
+.empty-inline svg { width: 36px; height: 36px; flex: none; }
+.empty-inline h3 { font-family: var(--font-body); font-size: 1rem; font-weight: 600; margin: 2px 0 4px; }
+.empty-inline p { margin: 0; color: var(--text-dim); font-size: .94rem; }
+.about-story .empty { text-align: left; }
+.about-story .empty svg { margin-left: 0; }
+.about-story .empty p { margin: 0; }
+.terrain { margin-top: 22px; }
+.terrain p { color: var(--text-dim); font-size: 1.06rem; }
+.stage-name { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); font-size: .95rem; color: var(--text-dim); }
+.stage-name b { color: var(--accent); font-weight: 600; }
+.tickets-grid.is-single { grid-template-columns: 1fr; max-width: 460px; margin-inline: auto; }
+.ticket-soon { font-family: var(--font-display); font-style: italic; font-size: 1.6rem; color: var(--text-dim); margin: 22px 0 28px; }
+.tt-date { font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+
+/* ---------- 19. Minder beweging (toegankelijkheid) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+  .hero-title .char { opacity: 1; transform: none; }
+}
+</style>
+
+<!-- Gestructureerde data voor Google: wordt automatisch toegevoegd zodra de festivaldatum is ingevuld -->
+</head>
+
+<body>
+<a class="skip-link" href="#main">Direct naar de inhoud</a>
+<!-- Zonsondergang-gloed achter de hele pagina (zakt mee als je scrolt) -->
+<div class="atmos" aria-hidden="true"><i class="a-top"></i><i class="a-side"></i><i class="a-dusk"></i><i class="a-sun"></i></div>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#top" aria-label="Terug naar boven">
+      <span class="brand-logo" data-logo></span>
+      <span class="brand-name" data-bind="FESTIVAL_NAME"></span>
+    </a>
+    <nav aria-label="Hoofdnavigatie">
+      <ul class="nav-links" id="nav-links"></ul>
+    </nav>
+    <a class="btn btn-primary nav-cta" data-ticket target="_blank" rel="noopener">Tickets</a>
+    <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu openen"><span></span></button>
+  </div>
+</header>
+<nav class="mobile-menu" id="mobile-menu" aria-label="Mobiele navigatie" aria-hidden="true"></nav>
+
+<main id="main">
+
+<!-- ============================================================
+     HERO SECTION
+     ============================================================ -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero-layer hero-sky" aria-hidden="true"></div>
+  <div class="hero-layer hero-media" id="hero-media" aria-hidden="true"></div>
+  <svg class="hero-layer hero-stars" id="hero-stars" aria-hidden="true" preserveAspectRatio="none"></svg>
+  <div class="hero-layer hero-sun" data-parallax="0.25" aria-hidden="true"></div>
+  <div class="hero-layer hero-sea" aria-hidden="true">
+    <svg class="hero-waves" viewBox="0 0 1440 200" preserveAspectRatio="none">
+      <path d="M0 18 Q 360 10 720 18 T 1440 18"/>
+      <path d="M0 42 Q 360 32 720 42 T 1440 42"/>
+      <path d="M0 74 Q 360 62 720 74 T 1440 74"/>
+      <path d="M0 116 Q 360 102 720 116 T 1440 116"/>
+      <path d="M0 168 Q 360 150 720 168 T 1440 168"/>
+    </svg>
+  </div>
+  <canvas class="hero-layer hero-particles" id="particles" aria-hidden="true"></canvas>
+  <div class="hero-layer hero-scrim" aria-hidden="true"></div>
+
+  <div class="hero-content" data-parallax="-0.12">
+    <div class="hero-logo" data-logo aria-hidden="true"></div>
+    <p class="hero-meta reveal" id="hero-meta"></p>
+    <h1 class="hero-title" id="hero-title"></h1>
+    <p class="hero-slogan reveal" style="--d:.5s" data-bind="FESTIVAL_SLOGAN"></p>
+    <div id="countdown" class="reveal" style="--d:.7s"></div>
+    <div class="hero-ctas reveal" style="--d:.85s">
+      <a class="btn btn-primary" data-ticket target="_blank" rel="noopener">Koop tickets <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-ghost" href="#lineup">Bekijk de line-up</a>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#over" aria-label="Scroll naar het verhaal">Scroll<i></i></a>
+</section>
+
+<!-- Bewegende band met merkwaarden -->
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+<!-- ============================================================
+     ABOUT SECTION
+     ============================================================ -->
+<section class="section" id="over" aria-labelledby="over-title">
+  <div class="container about-grid">
+    <div class="about-story">
+      <div class="section-head reveal">
+        <p class="eyebrow">Het verhaal</p>
+        <h2 class="h2" id="over-title">Een festival rond <em>één moment</em>.</h2>
+      </div>
+      <div class="reveal" id="about-story-text"><!-- wordt gevuld vanuit ABOUT_STORY in de instellingen --></div>
+      <ul class="values reveal" id="values" aria-label="Onze waarden"></ul>
+      <div class="stats reveal" role="list" id="stats"><!-- wordt gevuld vanuit ABOUT_STATS --></div>
+      <div class="about-actions reveal">
+        <a class="btn btn-ghost" id="aftermovie-btn" target="_blank" rel="noopener" hidden>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Bekijk de aftermovie
+        </a>
+      </div>
+    </div>
+
+    <div class="pillars" id="pillars"><!-- wordt gevuld vanuit ABOUT_PILLARS --></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     LINE UP SECTION
+     ============================================================ -->
+<section class="section" id="lineup" aria-labelledby="lineup-title">
+  <div class="lineup-bg" aria-hidden="true"></div>
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Line-up <span data-bind="FESTIVAL_YEAR"></span></p>
+      <h2 class="h2" id="lineup-title">Stemmen van <em>de horizon</em>.</h2>
+      <p class="lead" id="lineup-lead">Klik op een artiest voor het verhaal achter de muziek en het moment waarop je ze kunt zien.</p>
+    </div>
+    <div id="lineup-empty"></div>
+    <div class="tier reveal" id="tier-head">
+      <div class="tier-title"><h3>Headliners</h3></div>
+      <div class="grid-head" id="grid-head"></div>
+    </div>
+    <div class="tier reveal" id="tier-feat">
+      <div class="tier-title"><h3>Featured artists</h3></div>
+      <div class="grid-feat" id="grid-feat"></div>
+    </div>
+    <div class="tier reveal" id="tier-rising">
+      <div class="tier-title"><h3>Opkomende namen</h3><span>Ontdek ze als eerste</span></div>
+      <ul class="rising" id="rising"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     EXPERIENCE SECTION
+     ============================================================ -->
+<section class="section" id="experience" aria-labelledby="exp-title">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow">Experience</p>
+      <h2 class="h2" id="exp-title">Meer dan muziek. <em>Een wereld.</em></h2>
+      <p class="lead" id="exp-intro"></p>
+    </div>
+    <div class="exp-grid" id="exp-grid"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PROGRAMMA / TIMETABLE SECTION
+     ============================================================ -->
+<section class="section" id="programma" aria-labelledby="tt-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Programma</p>
+      <h2 class="h2" id="tt-title">De dag volgt <em>het licht</em>.</h2>
+      <p class="lead">Alle optredens van de dag, op tijd gesorteerd.</p>
+    </div>
+    <p class="tt-date" id="tt-date"></p>
+    <ul class="tt-list" id="tt-list" aria-live="polite"></ul>
+  </div>
+</section>
+
+<!-- ============================================================
+     LOCATIE SECTION
+     ============================================================ -->
+<section class="section" id="locatie" aria-labelledby="loc-title">
+  <div class="container loc-grid">
+    <div>
+      <div class="section-head reveal" style="margin-bottom:0">
+        <p class="eyebrow">Locatie</p>
+        <h2 class="h2" id="loc-title"><span data-bind="FESTIVAL_LOCATION"></span>, <em data-bind="FESTIVAL_COUNTRY"></em></h2>
+      </div>
+      <div class="terrain reveal" id="terrain"><!-- wordt gevuld vanuit TERRAIN_TEXT --></div>
+      <div class="transport" id="transport"><!-- wordt gevuld vanuit TRAVEL --></div>
+    </div>
+    <div class="map-wrap glass reveal" id="map-wrap">
+      <!-- De kaart wordt geladen zodra je in de buurt scrolt (sneller laden) -->
+      <div class="map-overlay">
+        <div><strong>Festivalterrein</strong><span id="map-coords"></span></div>
+        <a class="btn btn-ghost" id="route-btn" target="_blank" rel="noopener">Plan je route</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     WEATHER SECTION
+     ============================================================ -->
+<section class="section" id="weer" aria-labelledby="weer-title" style="padding-top:0">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Live</p>
+      <h2 class="h2" id="weer-title" data-bind="WEATHER_TITLE"></h2>
+    </div>
+    <div class="weather glass reveal" id="weather" aria-live="polite" aria-busy="true">
+      <div class="w-top">
+        <div class="w-now"><div class="skeleton" style="width:110px;height:110px;border-radius:50%"></div><div><div class="skeleton" style="width:180px;height:80px"></div><div class="skeleton" style="width:140px;height:18px;margin-top:12px"></div></div></div>
+        <div class="w-sun"><div class="skeleton" style="height:78px"></div><div class="skeleton" style="height:78px"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     GALLERY SECTION
+     ============================================================ -->
+<section class="section" id="galerij" aria-labelledby="gal-title" style="padding-top:0">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Galerij</p>
+      <h2 class="h2" id="gal-title">Momenten die <em>blijven</em>.</h2>
+    </div>
+    <div class="masonry" id="gallery"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TICKETS SECTION
+     ============================================================ -->
+<section class="section" id="tickets" aria-labelledby="tix-title" style="padding-top:0">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow">Tickets</p>
+      <h2 class="h2" id="tix-title">Zeker van <em>je plek</em>.</h2>
+      <p class="lead" id="tickets-intro"></p>
+    </div>
+    <div class="tickets-grid" id="tickets-grid"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FAQ SECTION
+     ============================================================ -->
+<section class="section" id="faq" aria-labelledby="faq-title" style="padding-top:0">
+  <div class="container faq-grid">
+    <div class="section-head reveal">
+      <p class="eyebrow">FAQ</p>
+      <h2 class="h2" id="faq-title">Goed om <em>te weten</em>.</h2>
+      <p class="lead">Staat je vraag er niet tussen? Mail ons via <a id="faq-mail"></a> — we reageren binnen twee werkdagen.</p>
+    </div>
+    <div id="faq-list"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     NEWSLETTER SECTION
+     ============================================================ -->
+<section class="section" id="nieuwsbrief" aria-labelledby="nl-title" style="padding-top:0">
+  <div class="container">
+    <div class="newsletter glass reveal">
+      <p class="eyebrow">Nieuwsbrief</p>
+      <h2 class="h2" id="nl-title">Hoor het <em>als eerste</em>.</h2>
+      <p class="lead" style="max-width:560px;margin-inline:auto">Line-up-aankondigingen, voorverkoop en verhalen van achter de schermen. Hooguit twee keer per maand, altijd de moeite waard.</p>
+      <form class="nl-form" id="nl-form" novalidate>
+        <div class="field"><input id="nl-name" name="name" type="text" autocomplete="given-name" placeholder=" " required><label for="nl-name">Voornaam</label></div>
+        <div class="field"><input id="nl-email" name="email" type="email" autocomplete="email" placeholder=" " required><label for="nl-email">E-mailadres</label></div>
+        <button class="btn btn-primary" type="submit">Schrijf me in</button>
+        <p class="nl-error" id="nl-error" role="alert"></p>
+        <p class="nl-consent">Door je in te schrijven ga je akkoord met onze <button type="button" class="linklike" data-legal="privacy" style="font-size:inherit;text-decoration:underline">privacyverklaring</button>. Afmelden kan altijd.</p>
+      </form>
+      <div class="nl-success" id="nl-success" role="status" tabindex="-1">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><path d="M20 33l8 8 16-17"/></svg>
+        <h3 id="nl-success-title">Welkom in de familie.</h3>
+        <p>Je staat op de lijst. Houd je inbox in de gaten: het eerste bericht van de horizon is onderweg.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer" id="contact">
+  <div class="footer-big" aria-hidden="true" data-bind="FESTIVAL_NAME"></div>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="#top"><span class="brand-logo" data-logo></span><span class="brand-name" data-bind="FESTIVAL_NAME"></span></a>
+        <p id="footer-tag"></p>
+        <div class="socials" id="socials" aria-label="Social media"></div>
+      </div>
+      <div><h4>Festival</h4><ul id="footer-nav"></ul></div>
+      <div><h4>Informatie</h4><ul>
+        <li><a href="#tickets">Tickets</a></li>
+        <li><a href="#faq">Veelgestelde vragen</a></li>
+        <li><button class="linklike" data-legal="privacy">Privacyverklaring</button></li>
+        <li><button class="linklike" data-legal="terms">Algemene voorwaarden</button></li>
+      </ul></div>
+      <div><h4>Contact</h4><ul id="footer-contact"></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span id="copyright"></span>
+      <span>Gemaakt met liefde voor muziek, zee en zon.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     DIALOGEN (pop-ups)
+     ============================================================ -->
+<dialog class="artist-dlg" id="artist-dlg" aria-labelledby="ad-name">
+  <div class="dlg-inner">
+    <button class="dlg-close" data-close aria-label="Sluiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="ad-art" id="ad-art"></div>
+    <div class="ad-body">
+      <span class="artist-genre" id="ad-genre"></span>
+      <h3 id="ad-name"></h3>
+      <span class="artist-origin" id="ad-origin"></span>
+      <p id="ad-bio"></p>
+      <ul class="ad-slots" id="ad-slots"></ul>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="legal-dlg" id="legal-dlg" aria-labelledby="legal-title">
+  <div class="dlg-inner">
+    <button class="dlg-close" data-close aria-label="Sluiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h3 id="legal-title"></h3>
+    <div id="legal-body"></div>
+  </div>
+</dialog>
+
+<dialog class="lightbox" id="lightbox" aria-label="Foto vergroot">
+  <div class="dlg-inner">
+    <button class="dlg-close" data-close aria-label="Sluiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <figure class="lb-figure">
+      <div class="lb-media" id="lb-media"></div>
+      <div class="lb-bar">
+        <figcaption><span id="lb-cap"></span><span class="lb-count" id="lb-count"></span></figcaption>
+        <div class="lb-nav">
+          <button id="lb-prev" aria-label="Vorige foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button id="lb-next" aria-label="Volgende foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </figure>
+  </div>
+</dialog>
+
+
+<!-- ============================================================
+     SCRIPTS
+     Hieronder hoef je normaal niets aan te passen.
+     Iedere module bouwt één onderdeel van de website op uit CONFIG.
+     ============================================================ -->
+<script>
+(function () {
+  'use strict';
+
+  const C = window.CONFIG;
+
+  /* ---------- Hulpfuncties ---------- */
+  const $  = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fullDate = [C.FESTIVAL_DATE, C.FESTIVAL_DATE ? C.FESTIVAL_YEAR : ''].filter(Boolean).join(' ');
+  const place = [C.FESTIVAL_LOCATION, C.FESTIVAL_COUNTRY].filter(Boolean).join(', ');
+  // Exacte locatie van het terrein (valt terug op oude WEATHER_-instellingen als die nog bestaan)
+  const LAT = Number(C.LOCATION_LATITUDE != null ? C.LOCATION_LATITUDE : C.WEATHER_LATITUDE);
+  const LON = Number(C.LOCATION_LONGITUDE != null ? C.LOCATION_LONGITUDE : C.WEATHER_LONGITUDE);
+
+  function hash(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function rng(seed) { return function () { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  const list = (v) => (Array.isArray(v) ? v.filter((x) => x && (typeof x !== 'string' || x.trim())) : []);
+  const paragraphs = (arr) => list(arr).map((t) => '<p>' + esc(t) + '</p>').join('');
+
+  /* "Binnenkort"-melding voor onderdelen die nog niet zijn ingevuld */
+  const soonIcon = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="36" r="16" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent)"/><path d="M8 40h48M14 47h36M22 54h20" stroke="var(--bg)" stroke-width="3"/><path d="M8 40h48" stroke="var(--primary)" stroke-width="2" stroke-linecap="round"/><path d="M32 8v6M14 16l4 4M50 16l-4 4" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/></svg>';
+  function emptyState(key, extra, inline) {
+    const m = (C.COMING_SOON || {})[key] || {};
+    if (inline) return '<div class="empty-inline glass" role="status">' + soonIcon + '<div><h3>' + esc(m.title) + '</h3>' + (m.text ? '<p>' + esc(m.text) + '</p>' : '') + '</div></div>';
+    return '<div class="empty glass" role="status">' + soonIcon + '<h3>' + esc(m.title) + '</h3>' + (m.text ? '<p>' + esc(m.text) + '</p>' : '') + (extra || '') + '</div>';
+  }
+  const newsletterBtn = '<a class="btn btn-ghost" href="#nieuwsbrief">Schrijf je in voor de nieuwsbrief</a>';
+  function timeKey(t) { const [h, m] = String(t).split(':').map(Number); return (h < 6 ? h + 24 : h) * 60 + (m || 0); }
+  function initials(name) { return name.replace(/[^A-Za-zÀ-ÿ& ]/g, '').split(/\s+/).filter((w) => w && w !== '&').slice(0, 2).map((w) => w[0]).join('').toUpperCase(); }
+  const arrowSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+
+  /* ---------- MODULE: logo en favicon ---------- */
+  let logoCount = 0, logoWarned = false;
+  function builtInLogo() {
+    const id = 'lg-sun-' + (logoCount++); // unieke naam per logo op de pagina
+    return '<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + esc(C.ACCENT_COLOR) + '"/><stop offset="1" stop-color="' + esc(C.PRIMARY_COLOR) + '"/></linearGradient></defs>' +
+      '<circle cx="32" cy="34" r="20" fill="url(#' + id + ')"/>' +
+      '<g stroke="' + esc(C.BACKGROUND_COLOR) + '" stroke-width="3" stroke-linecap="round"><path d="M8 40h48"/><path d="M13 46h38"/><path d="M19 52h26"/></g>' +
+      '<g stroke="' + esc(C.ACCENT_COLOR) + '" stroke-width="1.6" stroke-linecap="round" opacity=".8"><path d="M32 4v5M12 13l3.5 3.5M52 13l-3.5 3.5M3 31h5M56 31h5"/></g></svg>';
+  }
+  function buildLogos() {
+    const showName = C.LOGO_SHOW_NAME !== false;
+    const px = (v, d) => { const n = parseFloat(v); return (n > 0 ? n : d) + 'px'; };
+    document.documentElement.style.setProperty('--logo-h', px(C.LOGO_HEIGHT_MENU, 36));
+    document.documentElement.style.setProperty('--logo-hero-h', px(C.LOGO_HEIGHT_HERO, 88));
+    $$('.brand').forEach((b) => b.classList.toggle('no-name', !showName));
+    const hero = $('.hero-logo');
+    if (hero) hero.hidden = C.LOGO_IN_HERO === false;
+
+    $$('[data-logo]').forEach((el) => {
+      if (!C.LOGO_URL) { el.innerHTML = builtInLogo(); return; }
+      const img = new Image();
+      // Staat de naam niet naast het logo, dan leest een schermlezer de naam via het logo.
+      img.alt = (!showName && el.closest('.brand')) ? C.FESTIVAL_NAME : '';
+      img.decoding = 'async';
+      img.addEventListener('error', () => {
+        if (!logoWarned) console.warn('[Danse du Soleil] Logo "' + C.LOGO_URL + '" niet gevonden. Staat het bestand in dezelfde map als index.html en klopt de naam precies? Het ingebouwde logo wordt getoond.');
+        logoWarned = true;
+        el.innerHTML = builtInLogo();
+        $$('.brand').forEach((b) => b.classList.remove('no-name')); // naam tonen zodat de merknaam zichtbaar blijft
+      }, { once: true });
+      img.src = C.LOGO_URL;
+      el.replaceChildren(img);
+    });
+  }
+  function buildFavicon() {
+    let href = C.FAVICON_URL;
+    if (!href) {
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + C.ACCENT_COLOR + '"/><stop offset="1" stop-color="' + C.PRIMARY_COLOR + '"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="' + C.BACKGROUND_COLOR + '"/><circle cx="32" cy="36" r="16" fill="url(#g)"/><rect x="10" y="40" width="44" height="3" rx="1.5" fill="' + C.BACKGROUND_COLOR + '"/><rect x="14" y="46" width="36" height="3" rx="1.5" fill="' + C.BACKGROUND_COLOR + '"/></svg>';
+      href = 'data:image/svg+xml,' + encodeURIComponent(svg);
+    }
+    let link = $('link[rel="icon"]');
+    if (!link) { link = document.createElement('link'); link.rel = 'icon'; document.head.appendChild(link); }
+    link.href = href;
+    let apple = $('link[rel="apple-touch-icon"]');
+    if (C.FAVICON_URL) { if (!apple) { apple = document.createElement('link'); apple.rel = 'apple-touch-icon'; document.head.appendChild(apple); } apple.href = C.FAVICON_URL; }
+  }
+
+  /* ---------- MODULE: basisteksten en links ---------- */
+  function bindBasics() {
+    $$('[data-bind]').forEach((el) => { el.textContent = C[el.dataset.bind] || ''; });
+    $$('[data-ticket]').forEach((el) => { el.href = C.TICKET_URL || '#tickets'; if (!C.TICKET_URL) el.removeAttribute('target'); });
+
+    // Hero-titel met letter-animatie
+    const words = String(C.FESTIVAL_NAME).split(' ');
+    let i = 0;
+    $('#hero-title').innerHTML = '<span class="sr-only">' + esc(C.FESTIVAL_NAME) + '</span>' +
+      '<span aria-hidden="true">' + words.map((w) => '<span class="word">' + Array.from(w).map((ch) => '<span class="char" style="--i:' + (i++) + '">' + esc(ch) + '</span>').join('') + '</span>').join(' ') + '</span>';
+
+    $('#hero-meta').innerHTML = [fullDate || 'Editie ' + C.FESTIVAL_YEAR, place].filter(Boolean).map(esc).join('<span class="dot" aria-hidden="true"></span>');
+
+    if (C.AFTERMOVIE_URL) { const b = $('#aftermovie-btn'); b.href = C.AFTERMOVIE_URL; b.hidden = false; }
+
+    const mail = $('#faq-mail'); mail.href = 'mailto:' + C.CONTACT_EMAIL; mail.textContent = C.CONTACT_EMAIL;
+    $('#footer-tag').textContent = 'Eén dag elektronische muziek, kunst en zonsondergang op de ' + C.FESTIVAL_LOCATION + '. ' + (fullDate ? fullDate + '.' : '');
+    $('#copyright').textContent = '© ' + new Date().getFullYear() + ' ' + C.ORGANIZER_NAME + '. Alle rechten voorbehouden.';
+    $('#footer-contact').innerHTML =
+      '<li><a href="mailto:' + esc(C.CONTACT_EMAIL) + '">' + esc(C.CONTACT_EMAIL) + '</a></li>' +
+      (C.PRESS_EMAIL ? '<li><a href="mailto:' + esc(C.PRESS_EMAIL) + '">Pers: ' + esc(C.PRESS_EMAIL) + '</a></li>' : '') +
+      '<li style="color:var(--text-dim);font-size:.95rem">' + esc(C.CONTACT_ADDRESS) + '</li>';
+
+    const values = ['Vrijheid', 'Muziek', 'Verbinding', 'Natuur', 'Kunst', 'Verwondering', 'Zonsondergangen', 'Exclusiviteit', 'Community', 'Avontuur'];
+    $('#values').innerHTML = values.map((v) => '<li>' + v + '</li>').join('');
+    const m = values.concat(values).map((v) => '<span>' + v + '</span>').join('');
+    $('#marquee').innerHTML = m + m;
+  }
+
+  /* ---------- MODULE: navigatie ---------- */
+  const NAV = [['#over', 'Over'], ['#lineup', 'Line-up'], ['#experience', 'Experience'], ['#programma', 'Programma'], ['#locatie', 'Locatie'], ['#weer', 'Weer'], ['#galerij', 'Galerij'], ['#faq', 'FAQ']];
+  function buildNav() {
+    $('#nav-links').innerHTML = NAV.map(([h, l]) => '<li><a href="' + h + '">' + l + '</a></li>').join('');
+    $('#footer-nav').innerHTML = NAV.map(([h, l]) => '<li><a href="' + h + '">' + l + '</a></li>').join('');
+    const mm = $('#mobile-menu');
+    mm.innerHTML = NAV.map(([h, l], i) => '<a href="' + h + '" style="transition-delay:' + (i * 40) + 'ms">' + l + '</a>').join('') +
+      '<a class="btn btn-primary" href="' + esc(C.TICKET_URL || '#tickets') + '" target="_blank" rel="noopener">Koop tickets</a>';
+
+    const toggle = $('#menu-toggle');
+    const setOpen = (open) => {
+      toggle.setAttribute('aria-expanded', open);
+      toggle.setAttribute('aria-label', open ? 'Menu sluiten' : 'Menu openen');
+      mm.classList.toggle('is-open', open);
+      mm.setAttribute('aria-hidden', !open);
+      document.body.style.overflow = open ? 'hidden' : '';
+      if (open) { const first = mm.querySelector('a'); if (first) first.focus(); }
+    };
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    mm.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mm.classList.contains('is-open')) { setOpen(false); toggle.focus(); } });
+
+    const nav = $('#nav');
+    const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+    // Actieve menulink markeren
+    const links = $$('#nav-links a');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) links.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === '#' + en.target.id)); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    NAV.forEach(([h]) => { const s = $(h); if (s) io.observe(s); });
+  }
+
+  /* ---------- MODULE: hero-achtergrond (video / foto / sterren) ---------- */
+  function buildHeroMedia() {
+    const media = $('#hero-media');
+    if (C.BACKGROUND_VIDEO_URL) {
+      media.innerHTML = '<video class="hero-video" autoplay muted loop playsinline preload="metadata"' + (C.HERO_IMAGE_URL ? ' poster="' + esc(C.HERO_IMAGE_URL) + '"' : '') + '><source src="' + esc(C.BACKGROUND_VIDEO_URL) + '"></video>';
+      if (reduceMotion) { const v = media.querySelector('video'); v.removeAttribute('autoplay'); v.pause(); }
+    } else if (C.HERO_IMAGE_URL) {
+      media.classList.add('hero-image');
+      media.style.backgroundImage = 'url("' + C.HERO_IMAGE_URL.replace(/"/g, '%22') + '")';
+    }
+    // Sterren in het bovenste deel van de lucht
+    const r = rng(7), stars = $('#hero-stars');
+    stars.setAttribute('viewBox', '0 0 1000 1000');
+    let s = '';
+    for (let i = 0; i < 90; i++) { const y = Math.pow(r(), 1.8) * 420; s += '<circle cx="' + (r() * 1000).toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (r() * 1.1 + .3).toFixed(2) + '" fill="#fff" opacity="' + (0.25 + r() * 0.6 * (1 - y / 420)).toFixed(2) + '"/>'; }
+    stars.innerHTML = s;
+  }
+
+  /* ---------- MODULE: zwevende lichtdeeltjes ---------- */
+  function particles() {
+    const cv = $('#particles'); if (!cv || reduceMotion) return;
+    const ctx = cv.getContext('2d');
+    let w, h, dpr, parts = [], running = true, raf;
+    const colors = [C.ACCENT_COLOR, C.PRIMARY_COLOR, '#ffffff'];
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = cv.clientWidth; h = cv.clientHeight;
+      cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.round(Math.min(70, w / 22));
+      parts = Array.from({ length: n }, () => spawn(true));
+    }
+    function spawn(initial) {
+      return { x: Math.random() * w, y: initial ? Math.random() * h : h + 10, r: Math.random() * 1.8 + .4, vy: Math.random() * .25 + .08, vx: (Math.random() - .5) * .15, a: Math.random() * .5 + .2, t: Math.random() * Math.PI * 2, c: colors[(Math.random() * colors.length) | 0] };
+    }
+    function tick() {
+      if (!running) return;
+      ctx.clearRect(0, 0, w, h);
+      for (const p of parts) {
+        p.y -= p.vy; p.t += .01; p.x += p.vx + Math.sin(p.t) * .15;
+        if (p.y < -10) Object.assign(p, spawn(false));
+        ctx.globalAlpha = p.a * (0.6 + Math.sin(p.t * 2) * .4);
+        ctx.fillStyle = p.c; ctx.shadowColor = p.c; ctx.shadowBlur = 8;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      }
+      raf = requestAnimationFrame(tick);
+    }
+    resize(); tick();
+    window.addEventListener('resize', resize, { passive: true });
+    // Pauzeren buiten beeld of in een achtergrondtabblad (bespaart batterij)
+    const io = new IntersectionObserver(([en]) => { const vis = en.isIntersecting && !document.hidden; if (vis && !running) { running = true; tick(); } else if (!vis) { running = false; cancelAnimationFrame(raf); } });
+    io.observe(cv);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) { running = false; cancelAnimationFrame(raf); } else if (!running) { running = true; tick(); } });
+  }
+
+  /* ---------- MODULE: parallax ---------- */
+  function parallax() {
+    if (reduceMotion) return;
+    const els = $$('[data-parallax]'); let ticking = false;
+    const update = () => {
+      const y = window.scrollY;
+      if (y < window.innerHeight * 1.2) els.forEach((el) => { el.style.transform = 'translate3d(0,' + (y * parseFloat(el.dataset.parallax)).toFixed(1) + 'px,0)'; });
+      ticking = false;
+    };
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  }
+
+  /* ---------- MODULE: zonsondergang die meeloopt met scrollen ---------- */
+  function sunsetScroll() {
+    const root = document.documentElement; let ticking = false;
+    const update = () => {
+      const max = Math.max(1, root.scrollHeight - window.innerHeight);
+      root.style.setProperty('--sp', Math.min(1, Math.max(0, window.scrollY / max)).toFixed(3));
+      ticking = false;
+    };
+    const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', req, { passive: true });
+    window.addEventListener('resize', req, { passive: true });
+    update();
+  }
+
+  /* ---------- MODULE: countdown ---------- */
+  function countdown() {
+    const box = $('#countdown');
+    const target = new Date(C.COUNTDOWN_TARGET).getTime();
+    if (!C.FESTIVAL_DATE) { box.innerHTML = '<p class="cd-message">' + esc((C.COMING_SOON || {}).date || 'Festivaldatum wordt binnenkort bekendgemaakt') + '</p>'; return; }
+    if (isNaN(target)) { box.innerHTML = '<p class="cd-message">' + esc(fullDate) + '</p>'; return; }
+    const units = [['d', 'Dagen'], ['h', 'Uren'], ['m', 'Minuten'], ['s', 'Seconden']];
+    box.innerHTML = '<div class="countdown" role="timer" aria-label="Aftellen tot het festival">' + units.map(([k, l]) => '<div class="cd-unit"><span class="cd-num" data-u="' + k + '">00</span><span class="cd-label">' + l + '</span></div>').join('') + '</div>';
+    const els = {}; units.forEach(([k]) => { els[k] = box.querySelector('[data-u="' + k + '"]'); });
+    const pad = (n) => String(n).padStart(2, '0');
+    let timer;
+    function tick() {
+      const diff = target - Date.now();
+      if (diff <= 0) { clearInterval(timer); box.innerHTML = '<p class="cd-message">' + esc(C.FESTIVAL_NAME) + ' is begonnen. Tot op het strand.</p>'; return; }
+      const v = { d: Math.floor(diff / 864e5), h: Math.floor(diff / 36e5) % 24, m: Math.floor(diff / 6e4) % 60, s: Math.floor(diff / 1e3) % 60 };
+      units.forEach(([k]) => { const t = k === 'd' ? String(v.d) : pad(v[k]); if (els[k].textContent !== t) els[k].textContent = t; });
+      box.firstElementChild.setAttribute('aria-label', 'Nog ' + v.d + ' dagen, ' + v.h + ' uur en ' + v.m + ' minuten tot het festival');
+    }
+    tick(); timer = setInterval(tick, 1000);
+  }
+
+  /* ---------- MODULE: over het festival ---------- */
+  function buildAbout() {
+    const story = list(C.ABOUT_STORY);
+    $('#about-story-text').innerHTML = story.length ? paragraphs(story) : emptyState('about');
+    const stats = list(C.ABOUT_STATS), st = $('#stats');
+    st.hidden = !stats.length;
+    st.style.setProperty('--n', Math.min(stats.length, 4) || 1);
+    st.innerHTML = stats.map((x) => '<div class="stat" role="listitem"><b>' + esc(x.value) + '</b><span>' + esc(x.label) + '</span></div>').join('');
+    $('#pillars').innerHTML = list(C.ABOUT_PILLARS).map((x, i) =>
+      '<article class="pillar glass spot reveal" style="--d:' + (i * 0.08).toFixed(2) + 's"><span class="pillar-num">' + String(i + 1).padStart(2, '0') + ' — ' + esc(x.label) + '</span><h3>' + esc(x.title) + '</h3><p>' + esc(x.text) + '</p></article>').join('');
+  }
+
+  /* ---------- MODULE: artiestenkaarten ---------- */
+  function artBackground(name) {
+    const r = rng(hash(name));
+    const pal = [C.PRIMARY_COLOR, C.SECONDARY_COLOR, C.ACCENT_COLOR, C.EMBER_COLOR, C.SKY_COLOR_LOW, '#7A1E3C'];
+    const pick = () => pal[(r() * pal.length) | 0];
+    const g = (c, op) => 'radial-gradient(' + (40 + r() * 40 | 0) + '% ' + (40 + r() * 40 | 0) + '% at ' + (r() * 100 | 0) + '% ' + (r() * 70 | 0) + '%, color-mix(in srgb, ' + c + ' ' + op + '%, transparent), transparent 70%)';
+    return g(pick(), 85) + ',' + g(pick(), 70) + ',' + g(pick(), 60) + ', linear-gradient(' + (r() * 360 | 0) + 'deg, ' + C.EMBER_COLOR + ', ' + C.BACKGROUND_COLOR + ' 70%)';
+  }
+  function artMarkup(a) {
+    return '<div class="artist-art" style="background:' + artBackground(a.name) + '">' + (a.image ? '<img src="' + esc(a.image) + '" alt="" loading="lazy">' : '') + '</div>' +
+      (a.image ? '' : '<span class="artist-mono" aria-hidden="true">' + esc(initials(a.name)) + '</span>');
+  }
+  function artistCard(a, feat) {
+    return '<button class="artist spot' + (feat ? ' is-feat' : '') + '" data-artist="' + esc(a.name) + '" aria-label="' + esc(a.name) + ', ' + esc(a.genre || '') + ' — meer informatie">' +
+      artMarkup(a) +
+      '<span class="artist-open" aria-hidden="true">' + arrowSvg + '</span>' +
+      '<span class="artist-body"><span class="artist-genre">' + esc(a.genre || '') + '</span><span class="artist-name" style="display:block">' + esc(a.name) + '</span><span class="artist-origin">' + esc(a.origin || '') + '</span></span></button>';
+  }
+  let ARTISTS = {};
+  function buildLineup() {
+    const heads = [1, 2, 3, 4, 5, 6].map((n) => C['HEADLINER_' + n]).filter(Boolean)
+      .map((name) => Object.assign({ name: name, tier: 'Headliner' }, (C.ARTIST_INFO || {})[name] || {}));
+    const feats = list(C.FEATURED_ARTISTS).filter((a) => a.name).map((a) => Object.assign({ tier: 'Featured' }, a));
+    heads.concat(feats).forEach((a) => { ARTISTS[a.name] = a; });
+    const rising = list(C.RISING_ARTISTS);
+    $('#grid-head').innerHTML = heads.map((a) => artistCard(a, false)).join('');
+    $('#grid-feat').innerHTML = feats.map((a) => artistCard(a, true)).join('');
+    $('#rising').innerHTML = rising.map((n) => '<li>' + esc(n) + '</li>').join('');
+    $('#tier-head').hidden = !heads.length;
+    $('#tier-feat').hidden = !feats.length;
+    $('#tier-rising').hidden = !rising.length;
+    const empty = !heads.length && !feats.length && !rising.length;
+    $('#lineup-lead').hidden = empty || (!heads.length && !feats.length);
+    $('#lineup-empty').innerHTML = empty ? emptyState('lineup', newsletterBtn) : '';
+
+    document.addEventListener('click', (e) => { const b = e.target.closest('[data-artist]'); if (b) openArtist(b.dataset.artist, b); });
+
+    // 3D-kanteleffect op apparaten met een muis
+    if (!reduceMotion && window.matchMedia('(hover: hover)').matches) {
+      $$('.artist').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+          card.style.setProperty('--ry', (x * 8).toFixed(2) + 'deg'); card.style.setProperty('--rx', (-y * 8).toFixed(2) + 'deg');
+        });
+        card.addEventListener('pointerleave', () => { card.style.setProperty('--ry', '0deg'); card.style.setProperty('--rx', '0deg'); });
+      });
+    }
+  }
+  function openArtist(name, opener) {
+    const a = ARTISTS[name]; if (!a) return;
+    $('#ad-art').innerHTML = artMarkup(a);
+    $('#ad-genre').textContent = [a.tier, a.genre].filter(Boolean).join(' · ');
+    $('#ad-name').textContent = a.name;
+    $('#ad-origin').textContent = a.origin || '';
+    $('#ad-bio').textContent = a.bio || (a.name + ' brengt ' + (a.genre ? a.genre.toLowerCase() : 'elektronische muziek') + ' naar de Brouwersdam. Een set om niet te missen — kijk in het programma wanneer je ' + a.name + ' kunt zien.');
+    const slots = list(C.TIMETABLE).filter((t) => String(t.artist || '').toUpperCase().includes(a.name.toUpperCase()));
+    $('#ad-slots').innerHTML = slots.length
+      ? slots.map((t) => '<li><span>' + (C.FESTIVAL_DATE ? '<b>' + esc(C.FESTIVAL_DATE) + '</b> · ' : '') + esc(t.start) + ' – ' + esc(t.end) + '</span>' + (C.STAGE_NAME ? '<span style="color:var(--primary)">' + esc(C.STAGE_NAME) + '</span>' : '') + '</li>').join('')
+      : '<li><span>Speeltijden worden binnenkort bekendgemaakt</span></li>';
+    openDialog($('#artist-dlg'), opener);
+  }
+
+  /* ---------- MODULE: experience ---------- */
+  const ICONS = {
+    stage: '<path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-5h6v5"/>',
+    light: '<path d="M12 3v3M5.6 5.6l2.1 2.1M3 12h3M18 12h3M16.3 7.7l2.1-2.1"/><path d="M8 16a4 4 0 1 1 8 0"/><path d="M4 20h16"/>',
+    art: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 4v4.5M12 15.5V20"/>',
+    food: '<path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-2 0-3 3-3 6s1 4 3 4v8"/>',
+    community: '<circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0M10.5 20a5.5 5.5 0 0 1 11 0"/>',
+    leaf: '<path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15z"/><path d="M5 19l8-8"/>',
+    tent: '<path d="M3 20L12 4l9 16H3z"/><path d="M12 4v16M9 20l3-6 3 6"/>',
+    wave: '<path d="M2 12c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M2 17c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><circle cx="17" cy="5" r="2"/>'
+  };
+  function buildExperience() {
+    $('#exp-intro').textContent = C.EXPERIENCE_INTRO || '';
+    const stageInfo = C.STAGE_NAME ? '<p class="stage-name">Podium: <b>' + esc(C.STAGE_NAME) + '</b>' + (C.STAGE_DESCRIPTION ? ' — ' + esc(C.STAGE_DESCRIPTION) : '') + '</p>' : '';
+    $('#exp-grid').innerHTML = list(C.EXPERIENCE).map((x, n) =>
+      '<article class="exp-card glass spot reveal' + (x.wide ? ' wide' : '') + '" style="--d:' + (n % 4 * 0.07).toFixed(2) + 's">' +
+      '<span class="exp-icon" aria-hidden="true"><svg viewBox="0 0 24 24">' + (ICONS[x.icon] || ICONS.light) + '</svg></span>' +
+      '<h3>' + esc(x.title) + '</h3><p>' + esc(x.text) + '</p>' + (x.icon === 'stage' ? stageInfo : '') + '</article>').join('');
+  }
+
+  /* ---------- MODULE: programma / timetable ---------- */
+  function buildTimetable() {
+    const tt = list(C.TIMETABLE), box = $('#tt-list');
+    $('#tt-date').textContent = tt.length && fullDate ? fullDate + (C.STAGE_NAME ? ' · ' + C.STAGE_NAME : '') : '';
+    $('#tt-date').hidden = !$('#tt-date').textContent;
+    if (!tt.length) { box.outerHTML = '<div id="tt-list">' + emptyState('program') + '</div>'; return; }
+    const rows = tt.slice().sort((a, b) => timeKey(a.start) - timeKey(b.start));
+    box.innerHTML = rows.map((t, i) =>
+      '<li class="tt-row" style="--i:' + i + ';--c:' + esc(C.PRIMARY_COLOR) + '">' +
+      '<span class="tt-time">' + esc(t.start) + ' – ' + esc(t.end) + '</span>' +
+      '<span class="tt-artist">' + esc(t.artist) + (t.note ? '<span class="tt-note">' + esc(t.note) + '</span>' : '') + '</span>' +
+      (C.STAGE_NAME ? '<span class="tt-stage">' + esc(C.STAGE_NAME) + '</span>' : '<span></span>') + '</li>').join('');
+  }
+
+  /* ---------- MODULE: locatie & kaart ---------- */
+  const TRAVEL_ICONS = {
+    car:   '<path d="M5 17h14M6 17v2M18 17v2M4 13l2-6h12l2 6v4H4z"/><circle cx="7.5" cy="14.5" r=".6"/><circle cx="16.5" cy="14.5" r=".6"/>',
+    train: '<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/><circle cx="9" cy="14" r=".6"/><circle cx="15" cy="14" r=".6"/>',
+    bus:   '<rect x="3" y="6" width="18" height="11" rx="3"/><path d="M3 11h18M7 17v2M17 17v2"/><circle cx="7.5" cy="14" r=".6"/><circle cx="16.5" cy="14" r=".6"/>',
+    bike:  '<circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="M6 16l4-8h5l3 8M10 8l3 8M9 5h3"/>',
+    walk:  '<circle cx="13" cy="4" r="2"/><path d="M9 21l3-7 3 3v4M12 14l1-6-4 2-1 4M13 8l3 3h3"/>'
+  };
+  function buildLocation() {
+    const t = list(C.TERRAIN_TEXT);
+    $('#terrain').innerHTML = t.length ? paragraphs(t) : emptyState('terrain', '', true);
+    $('#transport').innerHTML = list(C.TRAVEL).map((x, i) =>
+      '<article class="transport-card glass reveal" style="--d:' + (i * 0.08).toFixed(2) + 's"><svg viewBox="0 0 24 24" aria-hidden="true">' + (TRAVEL_ICONS[x.icon] || TRAVEL_ICONS.car) + '</svg>' +
+      '<div><h3>' + esc(x.title) + '</h3><p>' + esc(x.text) + '</p></div></article>').join('');
+  }
+
+  function buildMap() {
+    const lat = LAT, lon = LON;
+    const zoom = Math.min(18, Math.max(10, Math.round(Number(C.MAP_ZOOM) || 15)));
+    $('#map-coords').textContent = place + ' · ' + lat.toFixed(5) + '° N, ' + lon.toFixed(5) + '° O';
+    $('#route-btn').href = 'https://www.openstreetmap.org/directions?route=%3B' + lat + '%2C' + lon + '#map=' + zoom + '/' + lat + '/' + lon;
+    const wrap = $('#map-wrap');
+    const load = () => {
+      // Kaartuitsnede rond het exacte punt; d wordt kleiner naarmate MAP_ZOOM hoger is
+      const d = 0.36 / Math.pow(2, zoom - 10) / 2;
+      const bbox = [lon - d * 1.6, lat - d, lon + d * 1.6, lat + d].map((n) => n.toFixed(6)).join('%2C');
+      const f = document.createElement('iframe');
+      f.title = 'Kaart van het festivalterrein op de ' + C.FESTIVAL_LOCATION;
+      f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade';
+      f.src = 'https://www.openstreetmap.org/export/embed.html?bbox=' + bbox + '&layer=mapnik&marker=' + lat + '%2C' + lon;
+      wrap.prepend(f);
+    };
+    const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) { load(); io.disconnect(); } }, { rootMargin: '400px' });
+    io.observe(wrap);
+  }
+
+  /* ---------- MODULE: live weer (Open-Meteo) ---------- */
+  const WMO = {
+    0: ['Onbewolkt', 'clear'], 1: ['Overwegend helder', 'clear'], 2: ['Half bewolkt', 'partly'], 3: ['Bewolkt', 'cloud'],
+    45: ['Mist', 'fog'], 48: ['Rijpmist', 'fog'], 51: ['Lichte motregen', 'drizzle'], 53: ['Motregen', 'drizzle'], 55: ['Dichte motregen', 'drizzle'],
+    56: ['Lichte ijzel', 'drizzle'], 57: ['IJzel', 'drizzle'], 61: ['Lichte regen', 'rain'], 63: ['Regen', 'rain'], 65: ['Zware regen', 'rain'],
+    66: ['Lichte ijzelregen', 'rain'], 67: ['IJzelregen', 'rain'], 71: ['Lichte sneeuw', 'snow'], 73: ['Sneeuw', 'snow'], 75: ['Zware sneeuw', 'snow'],
+    77: ['Sneeuwkorrels', 'snow'], 80: ['Lichte buien', 'rain'], 81: ['Buien', 'rain'], 82: ['Zware buien', 'rain'], 85: ['Sneeuwbuien', 'snow'], 86: ['Zware sneeuwbuien', 'snow'],
+    95: ['Onweer', 'storm'], 96: ['Onweer met hagel', 'storm'], 99: ['Zwaar onweer met hagel', 'storm']
+  };
+  function weatherIcon(kind, isDay) {
+    const sun = '<circle cx="32" cy="30" r="11" fill="' + C.ACCENT_COLOR + '"/><g stroke="' + C.ACCENT_COLOR + '" stroke-width="2.5" stroke-linecap="round"><path d="M32 10v5M32 45v5M12 30h5M47 30h5M18 16l3.5 3.5M42.5 40.5L46 44M46 16l-3.5 3.5M21.5 40.5L18 44"/></g>';
+    const moon = '<path d="M38 12a17 17 0 1 0 14 26A14 14 0 0 1 38 12z" fill="' + C.ACCENT_COLOR + '"/>';
+    const cloud = (x, y, op) => '<path transform="translate(' + x + ' ' + y + ')" d="M18 44h28a10 10 0 0 0 0-20 14 14 0 0 0-27-3A11 11 0 0 0 18 44z" fill="#FBE3D2" opacity="' + op + '"/>';
+    const drops = (n, len) => '<g stroke="' + C.PRIMARY_COLOR + '" stroke-width="2.5" stroke-linecap="round">' + Array.from({ length: n }, (_, i) => '<path d="M' + (24 + i * 9) + ' 50l-3 ' + len + '"/>').join('') + '</g>';
+    const svg = (inner) => '<svg class="w-icon" viewBox="0 0 64 64" aria-hidden="true">' + inner + '</svg>';
+    const celestial = isDay ? sun : moon;
+    switch (kind) {
+      case 'clear': return svg(celestial);
+      case 'partly': return svg('<g transform="translate(-6 -6) scale(.85)">' + celestial + '</g>' + cloud(2, 4, .95));
+      case 'cloud': return svg(cloud(-6, -4, .5) + cloud(2, 2, .95));
+      case 'fog': return svg(cloud(0, -6, .7) + '<g stroke="#FBE3D2" stroke-width="2.5" stroke-linecap="round" opacity=".7"><path d="M12 48h40M16 55h32"/></g>');
+      case 'drizzle': return svg(cloud(0, -6, .95) + drops(3, 5));
+      case 'rain': return svg(cloud(0, -6, .95) + drops(4, 9));
+      case 'snow': return svg(cloud(0, -6, .95) + '<g fill="#fff">' + [24, 33, 42].map((x) => '<circle cx="' + x + '" cy="54" r="2.4"/>').join('') + '</g>');
+      case 'storm': return svg(cloud(0, -8, .95) + '<path d="M34 40l-7 12h6l-3 9 10-13h-6l4-8z" fill="' + C.ACCENT_COLOR + '"/>');
+      default: return svg(cloud(0, 0, .95));
+    }
+  }
+  function compass(deg) { const dirs = ['N', 'NNO', 'NO', 'ONO', 'O', 'OZO', 'ZO', 'ZZO', 'Z', 'ZZW', 'ZW', 'WZW', 'W', 'WNW', 'NW', 'NNW']; return dirs[Math.round(((deg % 360) + 360) % 360 / 22.5) % 16]; }
+  function beaufort(kmh) { const lim = [1, 6, 12, 20, 29, 39, 50, 62, 75, 89, 103, 118]; let b = 0; while (b < lim.length && kmh >= lim[b]) b++; return b; }
+  const hhmm = (iso) => (iso ? String(iso).slice(11, 16) : '—');
+
+  function buildWeather() {
+    const box = $('#weather');
+    const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + encodeURIComponent(LAT) + '&longitude=' + encodeURIComponent(LON) +
+      '&current=temperature_2m,apparent_temperature,relative_humidity_2m,cloud_cover,wind_speed_10m,wind_direction_10m,weather_code,is_day' +
+      '&daily=sunrise,sunset&timezone=Europe%2FAmsterdam&forecast_days=1&wind_speed_unit=kmh';
+
+    function fail() {
+      box.setAttribute('aria-busy', 'false');
+      box.innerHTML = '<div class="w-fallback">' + weatherIcon('partly', true).replace('class="w-icon"', 'class="w-icon" style="margin:0 auto 16px"') +
+        '<h3>Het weerbericht is even niet bereikbaar</h3><p>We kunnen de actuele weergegevens op dit moment niet ophalen. Probeer het over een paar minuten opnieuw — de zon gaat hoe dan ook onder.</p>' +
+        '<button class="w-refresh" type="button" data-wretry>Opnieuw proberen</button></div>';
+    }
+    function render(d) {
+      const c = d.current, day = d.daily || {};
+      const info = WMO[c.weather_code] || ['Wisselend', 'partly'];
+      const bf = beaufort(c.wind_speed_10m);
+      box.setAttribute('aria-busy', 'false');
+      box.innerHTML =
+        '<div class="w-top">' +
+          '<div class="w-now">' + weatherIcon(info[1], c.is_day === 1) +
+            '<div><div class="w-temp">' + Math.round(c.temperature_2m) + '<sup>°C</sup></div>' +
+            '<div class="w-summary">' + esc(info[0]) + '</div>' +
+            '<div class="w-feels">Voelt als ' + Math.round(c.apparent_temperature) + '°C</div></div>' +
+          '</div>' +
+          '<div class="w-sun">' +
+            '<div><small>Zonsopkomst</small><b>' + hhmm(day.sunrise && day.sunrise[0]) + '</b></div>' +
+            '<div><small>Zonsondergang</small><b>' + hhmm(day.sunset && day.sunset[0]) + '</b></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="w-metrics">' +
+          '<div class="w-metric"><small>Wind</small><b>' + Math.round(c.wind_speed_10m) + ' km/u<em>' + bf + ' Bft</em></b></div>' +
+          '<div class="w-metric"><small>Windrichting</small><b><svg class="w-arrow" viewBox="0 0 24 24" style="transform:rotate(' + (c.wind_direction_10m + 180) + 'deg)" aria-hidden="true"><path d="M12 2l6 18-6-4-6 4z" fill="' + esc(C.ACCENT_COLOR) + '"/></svg>' + compass(c.wind_direction_10m) + '<em>' + Math.round(c.wind_direction_10m) + '°</em></b></div>' +
+          '<div class="w-metric"><small>Bewolking</small><b>' + Math.round(c.cloud_cover) + '%</b></div>' +
+          '<div class="w-metric"><small>Luchtvochtigheid</small><b>' + Math.round(c.relative_humidity_2m) + '%</b></div>' +
+        '</div>' +
+        '<div class="w-foot"><span>Bijgewerkt om ' + hhmm(c.time) + ' · Weerdata: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0)</span>' +
+        '<button class="w-refresh" type="button" data-wretry>Vernieuwen</button></div>';
+    }
+    function load() {
+      box.setAttribute('aria-busy', 'true');
+      const ctrl = 'AbortController' in window ? new AbortController() : null;
+      const to = setTimeout(() => ctrl && ctrl.abort(), 9000);
+      fetch(url, ctrl ? { signal: ctrl.signal } : {})
+        .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then((d) => { if (!d || !d.current) throw new Error('Geen data'); render(d); })
+        .catch(fail)
+        .finally(() => clearTimeout(to));
+    }
+    box.addEventListener('click', (e) => { if (e.target.closest('[data-wretry]')) load(); });
+    const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) { load(); io.disconnect(); setInterval(load, Math.max(1, C.WEATHER_REFRESH_MINUTES || 10) * 60000); } }, { rootMargin: '300px' });
+    io.observe(box);
+  }
+
+  /* ---------- MODULE: galerij met getekende sfeerbeelden + lightbox ---------- */
+  function scene(item, idx) {
+    const r = rng(hash(item.caption + idx));
+    const W = 800, H = item.ratio === 'tall' ? 1080 : item.ratio === 'wide' ? 500 : 800;
+    // Alle sferen zijn varianten op de zonsondergang, afgeleid van de kleuren in de instellingen
+    const palettes = {
+      sunset: [C.SKY_COLOR_TOP, C.EMBER_COLOR, C.SECONDARY_COLOR, C.PRIMARY_COLOR, C.ACCENT_COLOR],
+      dusk:   [C.SKY_COLOR_TOP, '#4A1028', C.SECONDARY_COLOR, C.PRIMARY_COLOR, '#FFC39A'],
+      golden: ['#2B0C06', C.EMBER_COLOR, C.PRIMARY_COLOR, C.ACCENT_COLOR, '#FFF1C9'],
+      night:  ['#0B0302', C.SKY_COLOR_TOP, '#3A0E1A', '#6E1C34', '#E07A8F'],
+      blush:  ['#2A0A12', '#6A1F36', C.SECONDARY_COLOR, '#FF9A6B', '#FFE0C2']
+    };
+    const pick = { camping: 'night', sea: r() > .5 ? 'blush' : 'golden', art: r() > .5 ? 'night' : 'dusk', stage: r() > .5 ? 'sunset' : 'dusk', crowd: r() > .5 ? 'sunset' : 'golden', dune: 'golden' }[item.type] || 'sunset';
+    const p = palettes[pick], night = pick === 'night';
+    const id = 's' + idx;
+    const hz = H * (0.58 + r() * 0.1);
+    const sunR = W * (0.07 + r() * 0.06), sunX = W * (0.3 + r() * 0.4), sunY = hz - sunR * (0.1 + r() * 0.7);
+    const dark = '#0E0402';
+    let fg = '';
+
+    if (night) { for (let i = 0; i < 110; i++) fg += '<circle cx="' + (r() * W).toFixed(0) + '" cy="' + (r() * hz * .9).toFixed(0) + '" r="' + (r() * 1.4 + .3).toFixed(1) + '" fill="#fff" opacity="' + (r() * .7 + .2).toFixed(2) + '"/>'; }
+    const crowd = (baseY, count, scale) => {
+      let s = '<g fill="' + dark + '">';
+      for (let i = 0; i < count; i++) {
+        const x = (i / count) * W + r() * 20 - 10, hr = (9 + r() * 5) * scale, y = baseY - r() * 30 * scale;
+        s += '<circle cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" r="' + hr.toFixed(1) + '"/>';
+        s += '<rect x="' + (x - hr * 1.5).toFixed(0) + '" y="' + (y + hr * .6).toFixed(0) + '" width="' + (hr * 3).toFixed(0) + '" height="' + H + '" rx="' + hr.toFixed(0) + '"/>';
+        if (r() > .7) { const side = r() > .5 ? 1 : -1; s += '<path d="M' + (x + side * hr).toFixed(0) + ' ' + (y + hr * 2).toFixed(0) + ' L' + (x + side * hr * 2.4).toFixed(0) + ' ' + (y - hr * 3.2).toFixed(0) + '" stroke="' + dark + '" stroke-width="' + (hr * .9).toFixed(1) + '" stroke-linecap="round"/>'; }
+      }
+      return s + '</g>';
+    };
+    switch (item.type) {
+      case 'stage': {
+        const sx = W * .5, top = hz - H * .22;
+        for (let i = 0; i < 7; i++) { const a = -0.9 + i * 0.3; fg += '<polygon points="' + sx + ',' + top + ' ' + (sx + Math.sin(a) * W * 1.2 - 30).toFixed(0) + ',' + (top - Math.cos(a) * H).toFixed(0) + ' ' + (sx + Math.sin(a) * W * 1.2 + 30).toFixed(0) + ',' + (top - Math.cos(a) * H).toFixed(0) + '" fill="' + p[4] + '" opacity=".09"/>'; }
+        fg += '<path fill="' + dark + '" d="M' + (sx - W * .3) + ' ' + hz + ' L' + (sx - W * .24) + ' ' + top + ' L' + (sx + W * .24) + ' ' + top + ' L' + (sx + W * .3) + ' ' + hz + 'Z"/>';
+        fg += '<rect x="' + (sx - W * .26) + '" y="' + (top - 8) + '" width="' + (W * .52) + '" height="10" fill="' + dark + '"/>';
+        fg += crowd(H * .9, 26, 1.1);
+        break;
+      }
+      case 'crowd': fg += crowd(H * .82, 20, .8) + crowd(H * .95, 16, 1.4); break;
+      case 'dune': {
+        for (let l = 0; l < 3; l++) {
+          const y0 = hz + l * H * .1, op = (0.55 + l * 0.22).toFixed(2);
+          let d = 'M0 ' + H + ' L0 ' + y0.toFixed(0);
+          for (let x = 0; x <= W; x += 100) d += ' Q' + (x + 50) + ' ' + (y0 - 30 - r() * 60).toFixed(0) + ' ' + (x + 100) + ' ' + (y0 + r() * 20).toFixed(0);
+          fg += '<path d="' + d + ' L' + W + ' ' + H + 'Z" fill="' + dark + '" opacity="' + op + '"/>';
+        }
+        let g = '<g stroke="' + dark + '" stroke-width="2" stroke-linecap="round">';
+        for (let i = 0; i < 40; i++) { const x = r() * W, y = H * .86 + r() * H * .1; g += '<path d="M' + x.toFixed(0) + ' ' + y.toFixed(0) + ' q' + (r() * 10 - 5).toFixed(0) + ' -' + (20 + r() * 25).toFixed(0) + ' ' + (r() * 16 - 8).toFixed(0) + ' -' + (35 + r() * 25).toFixed(0) + '"/>'; }
+        fg += g + '</g>';
+        break;
+      }
+      case 'camping': {
+        fg += '<path d="M0 ' + (hz + 20) + ' Q' + W * .5 + ' ' + (hz - 30) + ' ' + W + ' ' + (hz + 10) + ' L' + W + ' ' + H + ' L0 ' + H + 'Z" fill="' + dark + '"/>';
+        for (let i = 0; i < 7; i++) {
+          const x = W * (0.08 + i * 0.14) + r() * 20, s = 50 + r() * 50, y = H * (0.82 + r() * 0.1);
+          fg += '<path d="M' + (x - s).toFixed(0) + ' ' + y.toFixed(0) + ' L' + x.toFixed(0) + ' ' + (y - s * 1.05).toFixed(0) + ' L' + (x + s).toFixed(0) + ' ' + y.toFixed(0) + 'Z" fill="' + (r() > .5 ? '#2a1a14' : '#1a120f') + '" stroke="' + C.ACCENT_COLOR + '" stroke-opacity=".35"/>';
+          fg += '<path d="M' + (x - s * .25).toFixed(0) + ' ' + y.toFixed(0) + ' L' + x.toFixed(0) + ' ' + (y - s * .55).toFixed(0) + ' L' + (x + s * .25).toFixed(0) + ' ' + y.toFixed(0) + 'Z" fill="' + C.ACCENT_COLOR + '" opacity="' + (0.4 + r() * 0.5).toFixed(2) + '"/>';
+        }
+        break;
+      }
+      case 'art': {
+        const cx = W * .5, cy = hz - H * .08, R = Math.min(W, H) * .3;
+        fg += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (R + 30) + '" fill="none" stroke="' + p[4] + '" stroke-width="40" opacity=".12"/>';
+        fg += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="none" stroke="' + C.ACCENT_COLOR + '" stroke-width="6" opacity=".95"/>';
+        fg += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="none" stroke="#fff" stroke-width="1.5" opacity=".9"/>';
+        fg += '<rect x="0" y="' + (hz + 10) + '" width="' + W + '" height="' + H + '" fill="' + dark + '" opacity=".6"/>';
+        fg += crowd(H * .96, 22, .7);
+        break;
+      }
+      case 'sea': {
+        let birds = '<g stroke="' + dark + '" stroke-width="2.4" fill="none" stroke-linecap="round">';
+        for (let i = 0; i < 6; i++) { const x = r() * W, y = r() * hz * .6 + 40, s = 6 + r() * 8; birds += '<path d="M' + (x - s).toFixed(0) + ' ' + y.toFixed(0) + ' q' + (s / 2).toFixed(0) + ' -' + (s / 2).toFixed(0) + ' ' + s.toFixed(0) + ' 0 q' + (s / 2).toFixed(0) + ' -' + (s / 2).toFixed(0) + ' ' + s.toFixed(0) + ' 0"/>'; }
+        fg += birds + '</g>';
+        for (let k = 0; k < 2; k++) { const kx = W * (0.2 + r() * 0.6), ky = hz * (0.25 + r() * 0.25); fg += '<path d="M' + (kx - 40).toFixed(0) + ' ' + ky.toFixed(0) + ' Q' + kx.toFixed(0) + ' ' + (ky - 30).toFixed(0) + ' ' + (kx + 40).toFixed(0) + ' ' + ky.toFixed(0) + '" stroke="' + dark + '" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M' + kx.toFixed(0) + ' ' + (ky - 12).toFixed(0) + ' L' + (kx + 30).toFixed(0) + ' ' + (hz + 30).toFixed(0) + '" stroke="' + dark + '" stroke-width=".8" opacity=".6"/>'; }
+        break;
+      }
+    }
+    let waves = '<g stroke="' + p[4] + '" stroke-opacity=".14" fill="none">';
+    for (let i = 1; i < 7; i++) { const y = hz + (H - hz) * (i / 7) * (i / 7) + 4; waves += '<path d="M0 ' + y.toFixed(0) + ' Q' + W / 4 + ' ' + (y - 4) + ' ' + W / 2 + ' ' + y.toFixed(0) + ' T' + W + ' ' + y.toFixed(0) + '"/>'; }
+    waves += '</g>';
+    let refl = '';
+    for (let i = 0; i < 9; i++) { const y = hz + 6 + i * 11, w = sunR * (1.6 - i * .14); if (w > 4) refl += '<rect x="' + (sunX - w / 2).toFixed(0) + '" y="' + y.toFixed(0) + '" width="' + w.toFixed(0) + '" height="3" rx="1.5" fill="' + p[4] + '" opacity="' + (0.55 - i * 0.05).toFixed(2) + '"/>'; }
+
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(item.alt || item.caption) + '">' +
+      '<defs><linearGradient id="' + id + 'k" x1="0" y1="0" x2="0" y2="' + hz.toFixed(0) + '" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="' + p[0] + '"/><stop offset=".45" stop-color="' + p[1] + '"/><stop offset=".8" stop-color="' + p[2] + '"/><stop offset="1" stop-color="' + p[3] + '"/></linearGradient>' +
+      '<radialGradient id="' + id + 'g"><stop offset="0" stop-color="' + p[4] + '" stop-opacity=".7"/><stop offset="1" stop-color="' + p[4] + '" stop-opacity="0"/></radialGradient>' +
+      '<linearGradient id="' + id + 'w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + p[2] + '" stop-opacity=".6"/><stop offset="1" stop-color="' + dark + '"/></linearGradient>' +
+      '<clipPath id="' + id + 'c"><rect width="' + W + '" height="' + hz.toFixed(0) + '"/></clipPath></defs>' +
+      '<rect width="' + W + '" height="' + H + '" fill="' + dark + '"/>' +
+      '<rect width="' + W + '" height="' + hz.toFixed(0) + '" fill="url(#' + id + 'k)"/>' +
+      '<g clip-path="url(#' + id + 'c)"><circle cx="' + sunX.toFixed(0) + '" cy="' + sunY.toFixed(0) + '" r="' + (sunR * 4).toFixed(0) + '" fill="url(#' + id + 'g)"/>' +
+      (night ? '<circle cx="' + sunX.toFixed(0) + '" cy="' + (hz * .25).toFixed(0) + '" r="' + (sunR * .45).toFixed(0) + '" fill="#FFEBD6" opacity=".9"/>' : '<circle cx="' + sunX.toFixed(0) + '" cy="' + sunY.toFixed(0) + '" r="' + sunR.toFixed(0) + '" fill="' + p[4] + '"/>') + '</g>' +
+      '<rect y="' + hz.toFixed(0) + '" width="' + W + '" height="' + (H - hz).toFixed(0) + '" fill="url(#' + id + 'w)"/>' +
+      (night ? '' : refl) + waves + fg + '</svg>';
+  }
+  function buildGallery() {
+    const items = C.GALLERY || [], grid = $('#gallery');
+    const ratioCss = { tall: '800 / 1080', wide: '800 / 500', square: '1 / 1' };
+    const media = (it, i) => it.src
+      ? '<img src="' + esc(it.src) + '" alt="' + esc(it.alt || it.caption) + '" loading="lazy" decoding="async" style="--ar:' + (ratioCss[it.ratio] || '4 / 3') + '">'
+      : scene(it, i);
+    grid.innerHTML = items.map((it, i) => '<button class="g-item reveal" data-g="' + i + '" style="--d:' + (i % 3 * 0.08).toFixed(2) + 's" aria-label="Vergroot: ' + esc(it.caption) + '">' + media(it, i) + '<span class="g-cap">' + esc(it.caption) + '</span></button>').join('');
+
+    const lb = $('#lightbox'); let cur = 0;
+    const show = (i) => {
+      cur = (i + items.length) % items.length;
+      const it = items[cur];
+      $('#lb-media').innerHTML = it.src ? '<img src="' + esc(it.src) + '" alt="' + esc(it.alt || it.caption) + '">' : scene(it, 'lb' + cur).replace('<svg ', '<svg data-x ');
+      $('#lb-cap').textContent = it.caption;
+      $('#lb-count').textContent = (cur + 1) + ' / ' + items.length;
+    };
+    grid.addEventListener('click', (e) => { const b = e.target.closest('[data-g]'); if (!b) return; show(+b.dataset.g); openDialog(lb, b); });
+    $('#lb-prev').addEventListener('click', () => show(cur - 1));
+    $('#lb-next').addEventListener('click', () => show(cur + 1));
+    lb.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+    // Swipen op mobiel
+    let sx = null;
+    lb.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', (e) => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); sx = null; });
+  }
+
+  /* ---------- MODULE: tickets ---------- */
+  function buildTickets() {
+    const tix = list(C.TICKETS), grid = $('#tickets-grid');
+    $('#tickets-intro').textContent = C.TICKETS_INTRO || '';
+    $('#tickets-intro').hidden = !C.TICKETS_INTRO;
+    if (!tix.length) { grid.classList.add('is-single'); grid.innerHTML = emptyState('tickets', newsletterBtn); return; }
+    grid.classList.toggle('is-single', tix.length === 1);
+    grid.innerHTML = tix.map((t, i) => {
+      const perks = list(t.perks);
+      return '<article class="ticket glass spot reveal' + (t.featured ? ' is-featured' : '') + '" style="--d:' + (i * 0.08).toFixed(2) + 's">' +
+        (t.featured ? '<span class="ticket-badge">Meest gekozen</span>' : '') +
+        '<h3>' + esc(t.name) + '</h3>' + (t.note ? '<p class="ticket-note">' + esc(t.note) + '</p>' : '') +
+        (t.price ? '<div class="ticket-price">' + esc(t.price) + '</div>' : '<p class="ticket-soon">Prijs volgt binnenkort</p>') +
+        (perks.length ? '<ul>' + perks.map((p) => '<li>' + esc(p) + '</li>').join('') + '</ul>' : '') +
+        (C.TICKET_URL
+          ? '<a class="btn ' + (t.featured || tix.length === 1 ? 'btn-primary' : 'btn-ghost') + '" href="' + esc(C.TICKET_URL) + '" target="_blank" rel="noopener">Kies ' + esc(String(t.name).toLowerCase()) + '</a>'
+          : '<a class="btn btn-ghost" href="#nieuwsbrief">Houd me op de hoogte</a>') +
+        '</article>';
+    }).join('');
+  }
+
+  /* ---------- MODULE: FAQ (accordeons) ---------- */
+  function buildFaq() {
+    let n = 0;
+    const groups = list(C.FAQ).filter((g) => list(g.items).length);
+    if (!groups.length) { $('#faq-list').innerHTML = emptyState('faq', '<a class="btn btn-ghost" href="mailto:' + esc(C.CONTACT_EMAIL) + '">' + esc(C.CONTACT_EMAIL) + '</a>'); return; }
+    $('#faq-list').innerHTML = groups.map((g) =>
+      '<div class="faq-group reveal"><h3>' + esc(g.topic) + '</h3>' + list(g.items).map((it) => {
+        const id = 'faq-' + (n++);
+        return '<div class="acc"><button class="acc-btn" aria-expanded="false" aria-controls="' + id + '" id="' + id + '-b">' + esc(it.q) + '<span class="acc-icon" aria-hidden="true"></span></button>' +
+          '<div class="acc-panel" id="' + id + '" role="region" aria-labelledby="' + id + '-b"><div><p>' + esc(it.a) + '</p></div></div></div>';
+      }).join('') + '</div>').join('');
+    $('#faq-list').addEventListener('click', (e) => {
+      const b = e.target.closest('.acc-btn'); if (!b) return;
+      b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true');
+    });
+  }
+
+  /* ---------- MODULE: nieuwsbrief ---------- */
+  function buildNewsletter() {
+    const form = $('#nl-form'), err = $('#nl-error'), name = $('#nl-name'), email = $('#nl-email');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      err.textContent = ''; [name, email].forEach((f) => f.removeAttribute('aria-invalid'));
+      if (!name.value.trim()) { name.setAttribute('aria-invalid', 'true'); err.textContent = 'Vul je voornaam in.'; name.focus(); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())) { email.setAttribute('aria-invalid', 'true'); err.textContent = 'Vul een geldig e-mailadres in.'; email.focus(); return; }
+      const btn = form.querySelector('button[type="submit"]'); btn.disabled = true; btn.textContent = 'Even geduld…';
+      const done = () => {
+        form.hidden = true;
+        const s = $('#nl-success'); s.classList.add('is-shown');
+        $('#nl-success-title').textContent = 'Welkom in de familie, ' + name.value.trim().split(' ')[0] + '.';
+        s.focus();
+      };
+      if (C.NEWSLETTER_ENDPOINT) {
+        fetch(C.NEWSLETTER_ENDPOINT, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+          .then((r) => { if (!r.ok && r.type !== 'opaque') throw new Error(); done(); })
+          .catch(() => { btn.disabled = false; btn.textContent = 'Schrijf me in'; err.textContent = 'Er ging iets mis bij het inschrijven. Probeer het later opnieuw.'; });
+      } else { setTimeout(done, 500); }
+    });
+  }
+
+  /* ---------- MODULE: social media links ---------- */
+  function buildSocials() {
+    const ic = {
+      Instagram: '<path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm4.9-8.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM12 3.6c2.7 0 3 0 4.1.1 2.7.1 4 1.4 4.1 4.1.1 1.1.1 1.4.1 4.1s0 3-.1 4.1c-.1 2.7-1.4 4-4.1 4.1-1.1.1-1.4.1-4.1.1s-3 0-4.1-.1c-2.7-.1-4-1.4-4.1-4.1C3.7 15 3.6 14.7 3.6 12s0-3 .1-4.1c.1-2.7 1.4-4 4.1-4.1C9 3.6 9.3 3.6 12 3.6zM12 2c-2.7 0-3.1 0-4.1.1C4.2 2.2 2.2 4.2 2.1 7.9 2 8.9 2 9.3 2 12s0 3.1.1 4.1c.2 3.7 2.2 5.7 5.8 5.8 1 .1 1.4.1 4.1.1s3.1 0 4.1-.1c3.7-.2 5.7-2.2 5.8-5.8.1-1 .1-1.4.1-4.1s0-3.1-.1-4.1c-.2-3.7-2.2-5.7-5.8-5.8C15.1 2 14.7 2 12 2z"/>',
+      Facebook: '<path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22h3.4z"/>',
+      LinkedIn: '<path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/>',
+      TikTok: '<path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/>',
+      Spotify: '<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.6 14.4a.6.6 0 0 1-.9.2c-2.4-1.5-5.4-1.8-9-1a.6.6 0 1 1-.3-1.2c3.9-.9 7.2-.5 9.9 1.1.3.2.4.6.3.9zm1.2-2.7a.8.8 0 0 1-1.1.3c-2.7-1.7-6.9-2.2-10.1-1.2a.8.8 0 1 1-.5-1.5c3.7-1.1 8.3-.6 11.4 1.3.4.2.5.7.3 1.1zm.1-2.8C14.7 9 9.4 8.8 6.3 9.7a1 1 0 1 1-.6-1.8c3.5-1.1 9.4-.9 13.1 1.3a1 1 0 0 1-.9 1.7z"/>',
+      YouTube: '<path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3L10 15z"/>'
+    };
+    const map = [['Instagram', C.INSTAGRAM_URL], ['Facebook', C.FACEBOOK_URL], ['LinkedIn', C.LINKEDIN_URL], ['TikTok', C.TIKTOK_URL], ['Spotify', C.SPOTIFY_URL], ['YouTube', C.YOUTUBE_URL]];
+    $('#socials').innerHTML = map.filter(([, u]) => u).map(([n, u]) => '<a href="' + esc(u) + '" target="_blank" rel="noopener" aria-label="' + n + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + ic[n] + '</svg></a>').join('');
+  }
+
+  /* ---------- MODULE: dialogen ---------- */
+  let lastOpener = null;
+  function openDialog(dlg, opener) {
+    lastOpener = opener || document.activeElement;
+    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+    document.body.style.overflow = 'hidden';
+  }
+  function setupDialogs() {
+    $$('dialog').forEach((dlg) => {
+      dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
+      dlg.addEventListener('close', () => { document.body.style.overflow = ''; if (lastOpener && lastOpener.focus) lastOpener.focus(); });
+    });
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-legal]'); if (!b) return;
+      const isP = b.dataset.legal === 'privacy';
+      $('#legal-title').textContent = isP ? 'Privacyverklaring' : 'Algemene voorwaarden';
+      $('#legal-body').innerHTML = (isP ? C.PRIVACY_TEXT : C.TERMS_TEXT).map((p) => '<p>' + esc(p) + '</p>').join('') +
+        '<p style="color:var(--text-mute);font-size:.85rem">' + esc(C.ORGANIZER_NAME) + ' · ' + esc(C.CONTACT_EMAIL) + '</p>';
+      openDialog($('#legal-dlg'), b);
+    });
+  }
+
+  /* ---------- MODULE: SEO bijwerken vanuit CONFIG ---------- */
+  function updateSeo() {
+    const title = C.FESTIVAL_NAME + ' ' + C.FESTIVAL_YEAR + ' — Eendaags elektronisch muziekfestival op de ' + C.FESTIVAL_LOCATION;
+    const desc = C.FESTIVAL_NAME + ': één dag elektronische muziek, kunst en zonsondergang op de ' + C.FESTIVAL_LOCATION + '. ' + (fullDate ? fullDate + '.' : 'Editie ' + C.FESTIVAL_YEAR + '.');
+    document.title = title;
+    const set = (sel, attr, val) => { const el = $(sel); if (el && val) el.setAttribute(attr, val); };
+    set('meta[name="description"]', 'content', desc);
+    set('link[rel="canonical"]', 'href', C.SITE_URL);
+    set('meta[property="og:url"]', 'content', C.SITE_URL);
+    set('meta[property="og:site_name"]', 'content', C.FESTIVAL_NAME);
+    set('meta[property="og:title"]', 'content', C.FESTIVAL_NAME + ' ' + C.FESTIVAL_YEAR + ' — ' + C.FESTIVAL_SLOGAN);
+    set('meta[property="og:description"]', 'content', desc);
+    set('meta[name="twitter:title"]', 'content', C.FESTIVAL_NAME + ' ' + C.FESTIVAL_YEAR);
+    set('meta[name="twitter:description"]', 'content', desc);
+    set('meta[name="theme-color"]', 'content', C.BACKGROUND_COLOR);
+    if (C.SHARE_IMAGE_URL) ['og:image', 'twitter:image'].forEach((p) => { const m = document.createElement('meta'); m.setAttribute(p.startsWith('og') ? 'property' : 'name', p); m.content = C.SHARE_IMAGE_URL; document.head.appendChild(m); });
+
+    // Google-gegevens (Event) alleen toevoegen als de datum bekend is: zonder datum keurt Google ze af.
+    if (!C.FESTIVAL_DATE || isNaN(new Date(C.COUNTDOWN_TARGET).getTime())) return;
+    const prices = list(C.TICKETS).map((t) => parseFloat(String(t.price).replace(/[^\d,.]/g, '').replace(',', '.'))).filter((n) => !isNaN(n));
+    const ld = {
+      '@context': 'https://schema.org', '@type': 'MusicEvent',
+      name: C.FESTIVAL_NAME + ' ' + C.FESTIVAL_YEAR, description: desc, url: C.SITE_URL,
+      startDate: C.COUNTDOWN_TARGET, endDate: C.FESTIVAL_END,
+      eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      location: { '@type': 'Place', name: C.FESTIVAL_LOCATION, address: { '@type': 'PostalAddress', streetAddress: C.CONTACT_ADDRESS, addressLocality: C.FESTIVAL_LOCATION, addressCountry: 'NL' }, geo: { '@type': 'GeoCoordinates', latitude: LAT, longitude: LON } },
+      organizer: { '@type': 'Organization', name: C.ORGANIZER_NAME, email: C.CONTACT_EMAIL, url: C.SITE_URL },
+      performer: [1, 2, 3, 4, 5, 6].map((n) => C['HEADLINER_' + n]).filter(Boolean).map((n) => ({ '@type': 'MusicGroup', name: n })),
+      offers: { '@type': 'AggregateOffer', url: C.TICKET_URL, priceCurrency: 'EUR', lowPrice: prices.length ? Math.min.apply(null, prices) : undefined, highPrice: prices.length ? Math.max.apply(null, prices) : undefined, availability: 'https://schema.org/InStock' }
+    };
+    if (C.SHARE_IMAGE_URL) ld.image = [C.SHARE_IMAGE_URL];
+    if (!C.FESTIVAL_END) delete ld.endDate;
+    if (!prices.length) { delete ld.offers.lowPrice; delete ld.offers.highPrice; }
+    const script = document.createElement('script'); script.type = 'application/ld+json'; script.id = 'ld-event';
+    script.textContent = JSON.stringify(ld); document.head.appendChild(script);
+  }
+
+  /* ---------- MODULE: scroll-animaties en lichteffect ---------- */
+  function revealOnScroll() {
+    const els = $$('.reveal');
+    if (reduceMotion || !('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('is-visible')); return; }
+    const io = new IntersectionObserver((entries) => { entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    els.forEach((e) => io.observe(e));
+  }
+  function spotlight() {
+    document.addEventListener('pointermove', (e) => {
+      const el = e.target.closest && e.target.closest('.spot'); if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }, { passive: true });
+  }
+
+  /* ---------- Opstarten ---------- */
+  const modules = [bindBasics, buildLogos, buildFavicon, buildNav, buildHeroMedia, countdown, buildAbout, buildLineup, buildExperience, buildTimetable, buildLocation, buildMap, buildWeather, buildGallery, buildTickets, buildFaq, buildNewsletter, buildSocials, setupDialogs, updateSeo, revealOnScroll, spotlight, particles, parallax, sunsetScroll];
+  modules.forEach((fn) => { try { fn(); } catch (err) { console.error('[Danse du Soleil] Fout in onderdeel ' + fn.name + ':', err); } });
+})();
+</script>
+</body>
+</html>
