@@ -145,11 +145,16 @@ window.CONFIG = {
        "Line-up wordt binnenkort bekendgemaakt".
      ──────────────────────────────────────────────────────────── */
 
+  /* ============================================================
+   STAP 1 — Vervang in het CONFIG-blok alles van "HEADLINER_1"
+   t/m "RISING_ARTISTS: []," door het blok hieronder.
+   ============================================================ */
+
   // De zes grootste namen (grote kaarten). Vul een naam in tussen de aanhalingstekens.
   // Voorbeeld:  HEADLINER_1: "SOLENNE",
-  HEADLINER_1: "",
-  HEADLINER_2: "",
-  HEADLINER_3: "",
+  HEADLINER_1: "Armin van Buuren",
+  HEADLINER_2: "Tjade",
+  HEADLINER_3: "Marlon Hoffstadt",
   HEADLINER_4: "",
   HEADLINER_5: "",
   HEADLINER_6: "",
@@ -157,23 +162,47 @@ window.CONFIG = {
   // Informatie die verschijnt als je op een headliner klikt.
   // De naam links moet exact overeenkomen met de HEADLINER-naam hierboven.
   // "image" is optioneel: vul een bestandsnaam of URL in voor een artiestenfoto.
-  // Voorbeeld:
-  // ARTIST_INFO: {
-  //   "SOLENNE": { genre: "Melodic House", origin: "Marseille, FR", image: "", bio: "Korte tekst over de artiest." }
-  // },
-  ARTIST_INFO: {},
+  // Zonder foto worden de initialen getoond.
+  ARTIST_INFO: {
+    "Armin van Buuren": {
+      genre: "Trance",
+      origin: "Leiden, NL",
+      image: "",
+      bio: "Vijfvoudig nummer één van de DJ Mag Top 100 en al ruim twintig jaar het gezicht van trance. Met zijn wekelijkse radioshow A State of Trance bereikt de Leidenaar miljoenen luisteraars over de hele wereld. Op de Brouwersdam sluit hij de dag af met een set vol euforie."
+    },
+    "Tjade": {
+      genre: "Progressive House · Trance",
+      origin: "Amsterdam, NL",
+      image: "",
+      bio: "Amsterdamse DJ en producer met een uitgesproken liefde voor uplifting progressive house en vroege trance: energieke dansvloermuziek. Al meer dan tien jaar een vaste waarde in de Nederlandse underground, met het eigen label Agrio Tracks en sets op Lowlands, Awakenings en DGTL."
+    },
+    "Marlon Hoffstadt": {
+      genre: "Trance · Hard House",
+      origin: "Berlijn, DE",
+      image: "",
+      bio: "Berlijnse DJ en producer, ook bekend als DJ Daddy Trance. Met tracks als 'It's That Time' en 'Call Me' groeide Marlon Hoffstadt uit tot een van de meest gevraagde namen in trance en hard house, van de Johan Cruijff ArenA tot de grootste clubs van Europa."
+    }
+  },
 
   // Featured artists — middelgrote kaarten. Eén regel per artiest.
-  // Voorbeeld:
-  // FEATURED_ARTISTS: [
-  //   { name: "Ilse Verhagen", genre: "Melodic Techno", origin: "Amsterdam, NL" },
-  //   { name: "Maru Delta",    genre: "Downtempo",      origin: "Kopenhagen, DK" }
-  // ],
-  FEATURED_ARTISTS: [],
+  FEATURED_ARTISTS: [
+    { name: "Joop Alphenaar", genre: "Groovy Tech", origin: "Zeeland, NL" }
+  ],
 
   // Opkomende namen — kleine namenrij.
-  // Voorbeeld:  RISING_ARTISTS: ["Noor Achterberg", "Sable", "Kasper Hoek"],
-  RISING_ARTISTS: [],
+  RISING_ARTISTS: ["Pat"],
+
+
+/* ============================================================
+   STAP 2 — Initialen met tussenvoegsels (Armin van Buuren → AvB)
+   Zoek in het script de regel die begint met
+     function initials(name) {
+   en vervang die ÉÉN regel door de twee regels hieronder.
+   ============================================================ */
+
+  const TUSSENVOEGSELS = ['van', 'von', 'de', 'der', 'den', 'het', 'ten', 'ter', 'te', 'op', 'in', 'du', 'la', 'le', 'di', 'da', 'del', 'dos'];
+  function initials(name) { const w = name.replace(/[^A-Za-zÀ-ÿ'& ]/g, '').split(/\s+/).filter((x) => x && x !== '&'); return w.map((x) => TUSSENVOEGSELS.includes(x.toLowerCase()) || x.startsWith("'") ? x.replace("'", '')[0].toLowerCase() : x[0].toUpperCase()).join('').slice(0, 4); }
+
 
 
   /* ────────────────────────────────────────────────────────────
